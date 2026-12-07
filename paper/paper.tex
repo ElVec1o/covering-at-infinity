@@ -483,7 +483,7 @@ C1, C2: \texttt{v2core\_sc.c} & \hs{8e45f3bbbb619e1f5abf8a1d23df6368d34eb1678f74
 The checkers were run on deliberately damaged inputs: weakened union and cascade rules, dilations or rounds outside the declared list, raised level, altered root or caps, truncated or empty streams, and random byte corruptions. Damage that changes what is proved was rejected or reported incomplete by the checker responsible for the corresponding test; some corruptions fall in slack or unread bytes and are accepted. The controls were run on selected certificates and sub-boxes, not on every certificate. As evidence only, the generators sample points inside leaves (no violation found).
 
 \subsection*{Reproducibility}
-Sources, run scripts and manifests are available from the author. Each run is a generator whose output is piped to both checkers and to \texttt{shasum}; the D certificates, for instance, are reproduced and checked by one script (\texttt{run\_d.sh}).
+Sources, run scripts and manifests are at \url{https://github.com/ElVec1o/covering-at-infinity}. Each run is a generator whose output is piped to both checkers and to \texttt{shasum}; the D certificates, for instance, are reproduced and checked by one script (\texttt{run\_d.sh}).
 
 \section{Dependencies and limitations}
 
