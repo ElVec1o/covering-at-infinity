@@ -65,6 +65,7 @@ Let seven runners have constant, pairwise distinct speeds $v_1,\dots,v_7$ on the
 \begin{proof}
 Let $w_i=|v_i-v_j|$ $(i\ne j)$ and $w=\min w_i$. The five remaining ratios $w_i/w$ form a tuple in $[1,\infty)^5$; take $t=\lambda/w$ with $\lambda$ as in $N_5=2$.
 \end{proof}
+In the obstruction form in which Rifford states these questions \cite[\S1]{Rif}, $N_5=2$ says that for every $v\in(0,\infty)^6$ the ray $\{tv:t\ge0\}$ meets a cube $a+[1/7,6/7]^6$, $a\in\Z_{\ge0}^6$, with $\min_ia_i\le1$, and that for some $v$ it meets no such cube with $\min_ia_i=0$.
 
 \subsection*{Methods and relation to earlier work}
 The method of Theorems~\ref{thm:C} and~\ref{thm:M} is not new. Replacing a tuple by one with fewer distinct speeds, with a threshold obtained from the pigeonhole principle or from Minkowski's theorems on a zonotope, goes back through Tao \cite{Tao} to the finite-checking theorem of Malikiosis, Santos and Schymura \cite{MSS}; the iterated merging with successive minima is that of Allikvere \cite[Remark~3.9]{All}; for integer speeds the constant of Corollary~\ref{cor:M} is the one found there. See also Bohman--Holzman--Kleitman \cite[Lemma~8]{BHK} and Giri--Kravitz \cite[Lemma~3.3, Section~7]{GK}. Those results, as far as we consulted them, concern integer speeds and the existence of a lonely time at unrestricted time, and what they bound is the size of the integer speeds. Here the speeds are real, what is bounded is the ratio to the slowest speed, and the addition is control of the round: a time shift of size at most $l'-l$ keeps the new time in the round of the old one. Our Theorem~\ref{thm:C} says nothing about tuples whose speeds are all large but comparable. Perarnau and Serra \cite{PS} expect that a close analysis of Tao's reduction \cite{Tao} could give Conjecture~29 assuming LRC; Theorem~\ref{thm:E} isolates what is needed at the exact level $\delta_d$. Lemma~\ref{lem:gaps} follows the method of \cite[Lemma~4]{Rif}.
@@ -273,6 +274,9 @@ $[1,10/3]$ & --- & certificate \textsf{zf}: $\lambda=r+\tau$, $r\in\{0,1\}$ & ro
 \end{center}
 In the certificates $s_a$, \textsf{omA}, \textsf{omB} the statement is: for every $\omega$ in the box there are $r$ in the list and $\tau$ with $\nn{(r+\tau)\omega_i}\ge1/7$; \eqref{round} holds for each listed $r$ with the stated rounds. The certified boxes are $\omega_2\le12/5$ with $\omega_3,\omega_4,\omega_5$ unbounded ($s_a$), $\omega_2\le10$ with the ratio caps of $P_5$ (\textsf{omA}, more than the table needs), and $\omega_2\le13$ with the caps (\textsf{omB}). (The names $s_a$, \textsf{omA}, \textsf{omB}, \textsf{zf} are labels only.) The box of \textsf{zf} is $z\in P_5$, $z_1\le10/3$, in the coordinates $(1,z_1,\dots,z_5)$. The leaf rules are those of \S\ref{ss:cert} with $X=0$; the phases of the fast runners are arbitrary there, so the integer shift $r$ is allowed. \qed
 
+\subsection*{Remark: seven runners}
+The bound $N_5\le2$ implies the seven-runner case of the conjecture, for real speeds (Corollary~\ref{cor:runners}). This case is a known theorem, due to Barajas and Serra \cite{BS}; what we obtain is another computer-assisted proof of it, which does not use \cite{BS} or \cite{Ros}. Its inputs are those of Theorem~\ref{thm:N5}: our reductions and certificates, and $N_2=N_3=1$, which Rifford proves by hand \cite[\S3]{Rif} without appeal to any case of the conjecture, and which were obtained earlier by Chen \cite{Chen}.
+
 \section{Dependence on \texorpdfstring{$d$}{d}: one round is not enough}\label{sec:dim}
 
 For $w\in[1,\infty)^d$ let $F_1(w)=\max_{0\le\lambda\le1}\min\{\nn\lambda,\nn{\lambda w_1},\dots,\nn{\lambda w_d}\}$; $w$ is covered in one round at level $\delta$ exactly when $F_1(w)\ge\delta$ $(0<\delta\le1/2)$. In the following points each entry is to be divided by $10^5$.
@@ -394,7 +398,7 @@ For a tuple $w$ of positive integers let $\mathrm{ML}(w)=\sup_t\min_i\nn{tw_i}$.
 If \textup{(T7)} holds, then $N_6\le B(6,2)\le10^{87}$ $($eight runners$)$.
 \end{theorem}
 \begin{proof}
-$N_5<\infty$ by Theorem~\ref{thm:N5}. A $7$-tuple of positive integers with a repeated entry has at most six distinct entries, so $\mathrm{ML}\ge1/7>1/8$ by the case of seven runners, due to Barajas and Serra \cite{BS}. (An unrefereed note \cite{HChen} reports a gap in the written justification in \S6.6 of \cite{BS}, states that the theorem is unaffected, and proposes a repair; we have not verified the repair. Rosenfeld also records that the computer-assisted method of \cite{Ros} applies to this case; that argument builds on the cases with fewer runners, not on \cite{BS}.) Hence \textup{(T7)} describes all integer $7$-tuples with $\mathrm{ML}\le1/8$, repetitions allowed; the three sets have $\mathrm{ML}=1/8$. Rational tuples scale to integer ones, and irrational $z$ satisfy $\sup\ge\Delta^\infty_5=1/7$ (Lemma~\ref{lem:I}). Hence $\Delta^\infty_6=1/8$, and, the unit runner being the slowest, the tight $z$ are, up to order,
+$N_5<\infty$ by Theorem~\ref{thm:N5}. A $7$-tuple of positive integers with a repeated entry has at most six distinct entries, so $\mathrm{ML}\ge1/7>1/8$ by the case of seven runners. This case is due to Barajas and Serra \cite{BS}, and it also follows from Theorem~\ref{thm:N5}: divide the distinct entries by the least one and repeat entries if necessary to obtain a tuple in $[1,\infty)^5$.\footnote{An unrefereed note \cite{HChen} reports a gap in the written justification in \S6.6 of \cite{BS}, states that the theorem is unaffected, and proposes a repair; we have not verified the repair. Rosenfeld also records that the computer-assisted method of \cite{Ros} applies to this case; that argument builds on the cases with fewer runners, not on \cite{BS}. The argument through Theorem~\ref{thm:N5} uses neither.} Hence \textup{(T7)} describes all integer $7$-tuples with $\mathrm{ML}\le1/8$, repetitions allowed; the three sets have $\mathrm{ML}=1/8$. Rational tuples scale to integer ones, and irrational $z$ satisfy $\sup\ge\Delta^\infty_5=1/7$ (Lemma~\ref{lem:I} and Theorem~\ref{thm:N5}). Hence $\Delta^\infty_6=1/8$, and, the unit runner being the slowest, the tight $z$ are, up to order,
 \[
 (2,3,4,5,6,7),\qquad(2,3,4,5,7,12),\qquad(4,5,6,7,11,13).
 \]
@@ -499,7 +503,7 @@ Theorem~\ref{thm:N5}, $\le2$ & no & the above; $s_a$, \textsf{omA}, \textsf{omB}
 Theorem~\ref{thm:N5}, $\ge2$ & no & one exact witness & --- & due to Rifford\\
 Theorems~\ref{thm:L}, \ref{thm:E} & only Thm.~\ref{thm:C} & --- & yes & Lemma~\ref{lem:I} (reproved)\\
 Theorem~\ref{thm:Eeff} & no & --- & yes, with Theorems~\ref{thm:M}, \ref{thm:L} & Minkowski\\
-Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & Theorems~\ref{thm:M}, \ref{thm:L}, \ref{thm:E}, \ref{thm:Eeff}, residues & seven runners; $N_1,\dots,N_4$; Minkowski; \textbf{hypothesis (T7)}, not verified here\\
+Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & Theorems~\ref{thm:M}, \ref{thm:L}, \ref{thm:E}, \ref{thm:Eeff}, residues & $N_1,\dots,N_4$; Minkowski; \textbf{hypothesis (T7)}, not verified here\\
 \bottomrule
 \end{tabular}
 \medskip
@@ -510,7 +514,7 @@ Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & The
 \item Only Theorem~\ref{thm:C}, Corollary~\ref{cor:C} and Proposition~\ref{prop:dim} are kernel-checked. (The Lean files also reprove the known equality $N_1=1$.) The conclusion on $N_6$ depends on (T7) and on our computations.
 \item The two Lean files were compiled one module at a time against prebuilt Mathlib.
 \item The explicit radii and the bound on $N_6$ are far from optimal. The constants in $P_5$ are what the proofs give.
-\item Theorem~\ref{thm:T} is not a new case of LRC (seven runners is \cite{BS}), and eight runners is also known \cite{Ros}; the new information concerns the time.
+\item Theorem~\ref{thm:T} is not a new case of LRC (seven runners is \cite{BS}), and eight runners is also known \cite{Ros}; the new information concerns the time. (Theorem~\ref{thm:N5} does give a proof of the seven-runner case that does not use \cite{BS}.)
 \item The comparison with the literature is limited. We have not found the statements of this paper, other than those attributed, in the sources we consulted; several were consulted only in part, and citing papers were not systematically searched.
 \end{itemize}
 
