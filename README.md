@@ -133,9 +133,10 @@ Build only this target (it builds `CoveringAtInfinity` first). Expected output i
 `coveringEffective`, `coveringEffective_of_riffordN`, `coveringEffective_two`, `two_le_riffordN`,
 `not_oneRound_seven`, `not_oneRound_nine`, `not_oneRound_twelve`, `level_six`. No `sorry`, no `native_decide`.
 
-Peak memory observed against prebuilt Mathlib: about 6 GB, about a minute per file. The files were checked by
-invoking `lean` directly against an existing Mathlib build; the Lake project files here have not been exercised by
-a fresh `lake` download.
+Peak memory observed against prebuilt Mathlib: about 6 GB, about a minute per file. On 8 December 2026 the
+`lake build` line above was run on a clean copy of `lean/`, with the network blocked and a copy of an existing
+Mathlib build in `lean/.lake/packages`; it built both files and reported the axioms listed. The fetch step
+`lake exe cache get` has not been tried from this project.
 
 ## Notes on the shipped logs and sources
 
