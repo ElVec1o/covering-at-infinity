@@ -1,0 +1,18 @@
+d=4 F1=46822/287879 below 1/6: true; vs 1/7: Greater
+   times: 500000/863637
+d=5 F1=50000/374517 below 1/7: true; vs 1/8: Greater
+   times: 50000/374517
+d=6 F1=1/9 below 1/8: true; vs 1/9: Equal
+   times: 40000/289251 50000/289251 140000/289251 175000/289251
+   appended speed: any multiple of 289251 gives one-round level < 1/9 for d=7
+d=7 F1=25000/235041 below 1/9: true; vs 1/10: Greater
+   times: 25000/235041
+d=8 F1=1/11 below 1/10: true; vs 1/11: Equal
+   times: 3125/24002 1875/12001 5000/12001 28125/48004 8750/12001 40625/48004
+   appended speed: any multiple of 48004 gives one-round level < 1/11 for d=9
+d=9 F1=142625/1670897 below 1/11: true; vs 1/12: Greater
+   times: 1100000/1670897
+d=10 F1=140777/1819567 below 1/12: true; vs 1/13: Greater
+   times: 1100000/1819567
+d=11 F1=10000/140267 below 1/13: true; vs 1/14: Less
+   times: 10000/140267

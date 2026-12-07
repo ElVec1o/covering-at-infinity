@@ -7,26 +7,35 @@ Licence: CC-BY-4.0.
 
 The paper (`paper/paper.pdf`) states precisely what each result rests on (its dependency table). In short:
 
-- Covering at infinity from one dimension down (Theorem C and its corollary): proved in Lean 4 (`lean/`).
-- Covering at infinity for d = 5 in one round, and N_5 = 2: computer-assisted (the lower bound N_5 >= 2 is Rifford's).
-- The finiteness criterion for N_d: written proof.
-- N_6 finite: conditional on a classification of the tight sets of seven speeds, announced in unrefereed work and
-  not verified here.
+- Effective covering at infinity from one dimension down (Theorem C: a speed ratio of at least
+  ((d+1)(d+2)/2)^d is covered in N_{d-1} rounds): proved in Lean 4 (`lean/`). The method is that of Tao, of
+  Malikiosis-Santos-Schymura and of Allikvere; what is added is control of the round.
+- Smaller explicit exceptional sets (sum of ratios at least 2699, 61090, 1587599 for d = 4, 5, 6): written proof;
+  d = 5 and 6 also use computer-assisted inputs.
+- N_d >= 2 for 4 <= d <= 12, and one round does not suffice at infinity for d = 7, 9, 12: proved in Lean 4 from
+  explicit points (d = 4, 5 of the first statement are Rifford's).
+- N_5 = 2, and one round outside an explicit set for d = 5: computer-assisted (N_5 >= 2 is Rifford's).
+- The finiteness criterion for N_d, its explicit bound (assuming N_j <= N for all j < d), and an elementary
+  below-critical-level bound: written proofs.
+- N_6 <= 10^87: conditional on a classification of the tight sets of seven speeds, announced in unrefereed work
+  and not verified here.
 
 **AI disclosure.** An AI system (Claude, Anthropic) produced the proofs, programs and computations; the questions
-and research directions came from the author. Only Theorem C and its corollary are checked by the Lean kernel.
-The other written proofs have not been read by an independent human referee, and no human review of the verifier
-source code has been made.
+and research directions came from the author. Only Theorem C, its corollary and the lower-bound statements for
+4 <= d <= 12 are checked by the Lean kernel. The other written proofs have not been read by an independent human
+referee, and no human review of the verifier source code has been made.
 
 ## Layout
 
 | path | content |
 |---|---|
 | `paper/` | manuscript, TeX and PDF |
-| `lean/` | `CoveringAtInfinity.lean` and a Lake project (Lean v4.30.0, Mathlib `c5ea00351c28e24afc9f0f84379aa41082b1188f`) |
+| `lean/` | `LRSpectrumFull/CoveringAtInfinity.lean`, `LRSpectrumFull/CoveringEffective.lean` and a Lake project (Lean v4.30.0, Mathlib `c5ea00351c28e24afc9f0f84379aa41082b1188f`) |
 | `code/gen/` | certificate generators (C) |
 | `code/check/` | certificate checkers (Rust and C) |
 | `code/tools/` | `witness.c` (the point showing N_5 >= 2), `constants.py` (small exact checks of constants quoted in the paper, including the two finite checks), `mut.c` (byte patcher for the controls) |
+| `code/tools/eval_points.rs` | exact one-round level of the points of the paper (integer arithmetic) |
+| `data/points/` | the points and the expected output of the evaluator |
 | `scripts/` | build, regeneration, tiling checks, damaged-input controls |
 | `data/core/`, `data/n5/` | slab manifests, slab lists, checker logs of the original runs |
 | `data/d_c/expected.tsv` | leaf counts and stream hashes of D, C1, C2 |
@@ -53,6 +62,7 @@ run is small (under 800 MB). The run scripts do not impose a memory limit; wrap 
     scripts/tilecheck_core_mustfail.sh # damaged copies of the logs must be refused
     scripts/tilecheck_n5_mustfail.sh
     bin/witness                        # the point behind N_5 >= 2
+    bin/eval_points | diff - data/points/eval_points.expected   # one-round levels; no output means equal
     python3 -I code/tools/constants.py # exact rational checks (Python 3, seconds)
     scripts/run_d_c.sh                 # D (six lists), stored D tree, C1, C2 (run_d.sh: D only)
     scripts/run_n5.sh                  # all 87 slabs (or name some: run_n5.sh s2_00 zf_00)
@@ -115,16 +125,17 @@ accepted.
 
     cd lean
     lake exe cache get      # fetches prebuilt Mathlib
-    lake build CoveringAtInfinity
+    lake build LRSpectrumFull.CoveringEffective
 
-Build only this target. Expected output includes, for each of `theoremC`, `coveringAtInfinity_of_riffordN`,
-`coveringAtInfinity_compact`, `riffordN_one`, `coveringAtInfinity_two`:
+Build only this target (it builds `CoveringAtInfinity` first). Expected output includes `depends on axioms:
+[propext, Classical.choice, Quot.sound]` for `theoremC`, `coveringAtInfinity_of_riffordN`,
+`coveringAtInfinity_compact`, `riffordN_one`, `coveringAtInfinity_two`, `theoremC_effective`,
+`coveringEffective`, `coveringEffective_of_riffordN`, `coveringEffective_two`, `two_le_riffordN`,
+`not_oneRound_seven`, `not_oneRound_nine`, `not_oneRound_twelve`, `level_six`. No `sorry`, no `native_decide`.
 
-    depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Peak memory observed for compiling the file against prebuilt Mathlib: about 5.5 GB, under one minute. The file was
-checked by invoking `lean` directly against an existing Mathlib build; the Lake project files here have not been
-exercised by a fresh `lake` download.
+Peak memory observed against prebuilt Mathlib: about 6 GB, about a minute per file. The files were checked by
+invoking `lean` directly against an existing Mathlib build; the Lake project files here have not been exercised by
+a fresh `lake` download.
 
 ## Notes on the shipped logs and sources
 

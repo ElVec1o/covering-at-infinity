@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "Covering at infinity and bounded lonely times for seven runners"
 abstract: >-
-  Manuscript, a Lean 4 proof of the covering-at-infinity theorem, and the C and Rust programs, manifests and
+  Manuscript, Lean 4 proofs of an effective covering-at-infinity theorem and of lower bounds, and the C and Rust programs, manifests and
   verifier logs of the computer-assisted results. The computer-assisted and written results have not been read
   by an independent human referee; the statement on six speed ratios is conditional on an unverified
   classification.
