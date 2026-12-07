@@ -1,0 +1,10 @@
+{
+  "title": "Covering at infinity and bounded lonely times for seven runners: manuscript, Lean source and certificate programs",
+  "upload_type": "software",
+  "description": "<p>Manuscript on Rifford's covering form of the Lonely Runner Conjecture, with a Lean 4 proof of the covering-at-infinity theorem and the C and Rust programs, manifests and verifier logs of the computer-assisted results (including N_5 = 2). The written and computer-assisted results have not been read by an independent human referee. The finiteness of N_6 is conditional on a classification of tight seven-speed sets announced in unrefereed work. An AI system (Claude, Anthropic) produced the proofs, programs and computations; the questions and research directions came from the author.</p>",
+  "creators": [{"name": "Bonfioli, Vico"}],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "access_right": "open",
+  "keywords": ["lonely runner conjecture", "Diophantine approximation", "computer-assisted proof", "Lean 4"]
+}

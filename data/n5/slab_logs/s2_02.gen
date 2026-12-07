@@ -1,0 +1,8 @@
+gen_core n=5 K=6 J=1 E=30 S=7516192768 MUN=0 (mu=0.000000000) level=0.142857143 maxdepth=150 unsound=0 WX=1.000 WO=0.300 legacy=0 casc=1 vsl=2.00
+RESULT n=5 K=6 J=1.. level=1/7+0/7516192768 nodes=685687 leaves=342844 (cascade 313138) empties=0 residues=0 maxdepth=35 done_frac=3.5000000000 stopped=0 capped_unvisited=0 sec=2.75
+leaf m histogram: m1=68 m2=20698 m3=5556 m4=289116 m5=27406
+leaf f(#fast) histogram (all/cascade): f0=27406/0 f1=289116/289116 f2=5556/5556 f3=20698/18398 f4=68/68
+leaf j histogram: j1=342844
+leaf k histogram: k2=236898 k3=64373 k4=21522 k5=18099 k6=1952
+resneg_scanned=0 resneg_found=0
+SAMPLED soundness: tests=342842 violations=0

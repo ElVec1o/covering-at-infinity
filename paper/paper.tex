@@ -1,0 +1,500 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amssymb,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\rounds}[1]{\mathcal K_{\llbracket 0,#1-1\rrbracket}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\newcommand{\hs}[1]{{\scriptsize\texttt{#1}}}
+
+\title[Covering at infinity and bounded lonely times]{Covering at infinity and bounded lonely times\\ for seven runners}
+\author{Vico Bonfioli}
+\date{Draft of 8 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We work with Rifford's covering form of the Lonely Runner Conjecture, where $d$ is the number of speed ratios, there are $d+2$ runners, and $N_d$ is the least number of rounds of the slowest moving runner that always suffices. We show: (1) if $N_{d-1}$ is finite, then outside a compact set every $d$-tuple is covered in at most $N_{d-1}$ rounds (formalised in Lean~4); (2) for $d=5$, outside an explicit compact set one round suffices (computer-assisted); (3) $N_5=2$ (computer-assisted; the bound $N_5\ge2$ is Rifford's); (4) if $N_{d-1}$ is finite, then $N_d$ is finite exactly when the conjecture holds in dimension $d$ and every tight tuple satisfies an explicit order condition; (5) consequently $N_6$ is finite, with no explicit bound, \emph{provided} the tight sets of seven speeds are the three known ones, a classification announced in unrefereed work that we have not verified.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Setting}
+We follow Rifford \cite{Rif}. Fix $d\ge1$. A tuple $z=(z_1,\dots,z_d)\in[1,\infty)^d$ describes $d+2$ runners: a static one, the slowest moving one with speed $1$, and $d$ moving ones with speeds $z_i$. Put $\delta_d=1/(d+2)$, let $\nn x$ be the distance from $x$ to $\Z$, and let
+\[
+\mathcal K(\delta)=\bigcup_{k\ge0}\,[k+\delta,k+1-\delta],\qquad \rounds N(\delta)=\bigcup_{0\le k<N}[k+\delta,k+1-\delta].
+\]
+The tuple $z$ is \emph{covered in $N$ rounds at level $\delta$} if some $\lambda\in\rounds N(\delta)$ has $\nn{\lambda z_i}\ge\delta$ for all $i$; in Rifford's notation, $z\in\mathcal K^d(\delta)/\rounds N(\delta)$. $N_d$ is the least $N$ such that every $z\in[1,\infty)^d$ is covered in $N$ rounds at level $\delta_d$ \cite[Definition~1]{Rif}. We set $N_d=\infty$ whenever no finite $N$ works; Rifford's convention for the value $\infty$ additionally assumes the covering form of the conjecture in dimension $d$. Further, $\Delta_d^N$ is the supremum of the levels $\delta$ at which every $z$ is covered in $N$ rounds \cite[Definition~2]{Rif}, and $\Delta_d^\infty$ is the same with unrestricted time; $\Delta^N_d$ is non-increasing in $d$ and $\Delta_d^\infty\le\delta_d$. The Lonely Runner Conjecture (LRC) for $d+2$ runners is $\Delta^\infty_d=\delta_d$. $S^d$ is the ordered chamber $1\le z_1\le\dots\le z_d$, and \emph{covering at infinity} means covering of all $z\in S^d$ outside some compact set.
+
+The equalities $N_1=N_2=N_3=1$ were proved earlier by Chen \cite{Chen}, as Rifford notes, and reproved by him; Rifford also proved $N_4=2$ \cite[Theorems 1, 2]{Rif}, the latter through covering at infinity in one round for $d=4$ \cite[Proposition~6]{Rif}. He writes that his method does not extend easily to higher dimension, that he does not know whether $N_5<\infty$, and that he checked by computer that $N_5\ge2$ \cite[\S1]{Rif}.
+
+\subsection*{Questions and answers}
+\emph{Is $N_5$ finite?} Yes, and $N_5=2$ (Theorem~\ref{thm:N5}).
+
+\emph{Is there covering at infinity for $d=5$?} Yes, in one round. We show $\Delta^1_4\ge13/80$ (Proposition~\ref{prop:D4}, computer-assisted); Rifford has $\Delta^1_4<1/6$ (since $N_4=2$) and the general lower bound $1/9$ \cite[Proposition~1]{Rif}. Since $13/80>1/7$, Theorem~\ref{thm:C} below already gives covering at infinity in one round for $d=5$, with a non-explicit compact set. The additional content of Theorem~\ref{thm:T} is that one may take the explicit set
+\begin{equation}\label{P5}
+P_5=\Bigl\{z\in S^5:\ z_1\le43,\ z_2\le39z_1,\ z_3\le28z_2,\ z_4\le\tfrac{15}{2}z_3,\ z_5\le\tfrac{80}{11}z_4\Bigr\}
+\end{equation}
+as exceptional set. Since $N_5\ge2$, an exceptional set cannot be avoided.
+
+\emph{Does finiteness of $N_{d-1}$ give covering at infinity for $d$?} Yes, in at most $N_{d-1}$ rounds (Theorem~\ref{thm:C}); the compact set is not explicit.
+
+\emph{What is then missing for $N_d<\infty$?} Exactly LRC in dimension $d$ and a local condition at the tight tuples (Theorem~\ref{thm:E}). For $d=6$ the condition holds at the three known tight tuples, so $N_6<\infty$ if there are no others (Theorem~\ref{thm:N6}, conditional). In the numbering of Perarnau and Serra \cite{PS} (where $n$ counts moving runners), $N_5$ and $N_6$ are the cases $n=6,7$ of their Conjecture~29, attributed to Rifford and reported there as proved for $n\le5$. We are not aware of earlier results on these two cases.
+
+In runner language, Theorem~\ref{thm:N5} gives the following.
+\begin{corollary}[computer-assisted]\label{cor:runners}
+Let seven runners have constant, pairwise distinct speeds $v_1,\dots,v_7$ on the unit circle, starting together, and fix $j$. There is a time $0<t\le 2/\min_{i\ne j}|v_i-v_j|$ at which every other runner is at distance at least $1/7$ from runner $j$.
+\end{corollary}
+\begin{proof}
+Let $w_i=|v_i-v_j|$ $(i\ne j)$ and $w=\min w_i$. The five remaining ratios $w_i/w$ form a tuple in $[1,\infty)^5$; take $t=\lambda/w$ with $\lambda$ as in $N_5=2$.
+\end{proof}
+
+\subsection*{Methods and relation to earlier work}
+The tools are known ones adapted to bounded time. Theorem~\ref{thm:C} uses the relation lattice of a limiting sequence together with Kronecker--Weyl equidistribution, and lowers the dimension by making a fast runner coincide with the slowest one; compare Bohman--Holzman--Kleitman \cite[Lemma~8]{BHK}, Tao \cite{Tao}, and Giri--Kravitz \cite[Lemma~3.3]{GK}. For \emph{unrestricted} time, the corresponding statement for integer speeds of large volume is in \cite[Section~7]{GK}, with an explicit threshold; we claim nothing there. Perarnau and Serra \cite{PS} expect that a close analysis of Tao's reduction \cite{Tao} could give Conjecture~29 assuming LRC; finite-checking results in the spirit of \cite{Tao,MSS} concern the existence of a lonely time, not the round in which it occurs. Theorem~\ref{thm:E} isolates what is needed at the exact level $\delta_d$. Lemma~\ref{lem:gaps} follows the method of \cite[Lemma~4]{Rif}.
+
+\subsection*{Provenance}
+An AI system (Claude, Anthropic) produced the proofs, programs and computations of this paper; the questions and research directions came from the author. Theorem~\ref{thm:C} is checked by the Lean kernel. The other written proofs have been read by further instances of the same system, not by an independent human referee, and no human review of the verifier source code has been made. Table~\ref{tab:deps} says what each result rests on. The results are checked in the sense stated there; they have not passed a reading by an independent mathematician.
+
+\section{Covering at infinity from one dimension down}\label{sec:C}
+
+\begin{theorem}\label{thm:C}
+Let $d\ge2$ and $0<l<l'$, and suppose every $w\in[1,\infty)^{d-1}$ is covered in $N$ rounds at level $l'$. Then there is $R$ such that every $z\in[1,\infty)^d$ with $\max_iz_i>R$ is covered in $N$ rounds at level $l$.
+\end{theorem}
+
+\begin{corollary}\label{cor:C}
+If $N_{d-1}=N<\infty$, then every $z\in S^d$ outside a compact set is covered in at most $N$ rounds at level $\delta_d$.
+\end{corollary}
+\begin{proof}
+Take $l'=\delta_{d-1}=1/(d+1)>l=\delta_d$.
+\end{proof}
+
+For $d=5$ more is true already from Theorem~\ref{thm:C} itself: Proposition~\ref{prop:D4} covers every $w\in[1,\infty)^4$ in \emph{one} round at a level above $13/80>1/7$, so every $z\in S^5$ outside a compact set is covered in one round at level $1/7$. This is not effective; Theorem~\ref{thm:T} supplies the explicit set $P_5$. For $d=6$, Theorem~\ref{thm:N5} and Corollary~\ref{cor:C} give covering at infinity in two rounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Suppose not. Permuting coordinates, there are uncovered $z^{(n)}$ with $z_d^{(n)}\to\infty$. Put $v^{(n)}=(1,z^{(n)})$, coordinates indexed $0,\dots,d$. Pass to a subsequence on which $m\cdot v^{(n)}$ converges in $[-\infty,\infty]$ for every $m\in\Z^{d+1}$.
+
+\emph{Relations.} The set $\Lambda$ of those $m$ with finite limit $\beta(m)$ is a subgroup, $\beta$ is additive on it, and $km\in\Lambda$ with $k\ge1$ implies $m\in\Lambda$. Hence $\Z^{d+1}=\Lambda\oplus\Lambda'$; take bases $(m_i)$ of $\Lambda$ and $(m'_j)_{j\le b}$ of $\Lambda'$. The unit vector $e_0$ is in $\Lambda$ and $e_d$ is not, so $b\ge1$.
+
+\emph{Equidistribution.} Let $s^{(n)}=(m'_j\cdot v^{(n)})_j$. For $c\in\Z^b\setminus\{0\}$ we have $|c\cdot s^{(n)}|\to\infty$, since $\sum c_jm'_j\notin\Lambda$. So for fixed $\rho>0$ every non-zero Fourier coefficient of the normalised measure on $\{\tau s^{(n)}\bmod 1:0\le\tau\le\rho\}$ tends to $0$. The measures tend to Haar measure, hence for large $n$ this segment is $\rho$-dense in $\T^b$.
+
+\emph{The limit configuration.} $A=\{c\in\R^{d+1}: m\cdot c=\beta(m)\ \forall m\in\Lambda\}$ is a non-empty affine space; let $L$ be its direction. Call $k$ \emph{slow} if $e_k\in\Lambda$; then $c_k=\lim v^{(n)}_k\ge1$ on $A$, and $c_0=1$. For the other, \emph{fast}, indices $c_k$ is not constant on $A$ (else $e_k$ lies in the rational span of $\Lambda$, hence in $\Lambda$). Choose $c^0\in A$ and $e\in L$ with $e_k\ne0$ for all fast $k$, and let $t^*$ be the largest $t$ with $\min_{k\ \mathrm{fast}}|c^0_k+te_k|\le1$. Then $c^*=c^0+t^*e$ has $|c^*_k|\ge1$ for all $k$, with $|c^*_0|=1$ and $|c^*_{k_1}|=1$ for some fast $k_1\ne0$. So the set $\{|c^*_k|\}$ lies in $[1,\infty)$, contains $1$ and has at most $d$ elements. List the elements other than $1$ and pad with $1$'s to a tuple in $[1,\infty)^{d-1}$. The hypothesis gives $\lambda^*\in\rounds N(l')$ good for it, and $y=\lambda^*c^*$ satisfies $\nn{y_k}\ge l'$ for all $k$ and $m\cdot y=\lambda^*\beta(m)$ on $\Lambda$.
+
+\emph{Return to $v^{(n)}$.} Write each $e_k$ in the basis $(m_i,m'_j)$, let $C$ be the largest $\ell^1$ norm of these coefficient vectors, $B=1+\max_i|\beta(m_i)|$, and choose $0<\rho\le l'-l$ with $C\rho(B+1)\le l'-l$. For large $n$ we have $|m_i\cdot v^{(n)}-\beta(m_i)|\le\min(1,\rho/(\lambda^*+1))$, and there is $\tau\in[0,\rho]$ with $\nn{\tau s^{(n)}_j-m'_j\cdot(y-\lambda^*v^{(n)})}\le\rho$ for all $j$. Put $\lambda=\lambda^*+\tau$ and $D=\lambda v^{(n)}-y$. Then $|m_i\cdot D|\le\rho+\rho B$ and $\nn{m'_j\cdot D}\le\rho$, so $\nn{D_k}\le C\rho(B+1)\le l'-l$. Hence $\nn{\lambda v^{(n)}_k}\ge l$ for all $k$, including $k=0$, and $\lambda$ stays in the round of $\lambda^*$. So $z^{(n)}$ is covered, a contradiction.
+\end{proof}
+
+\subsection*{Formal verification}
+{\sloppy
+The file \texttt{CoveringAtInfinity.lean} (imports Mathlib only) proves the theorems
+\begin{center}\small
+\texttt{theoremC},\quad \texttt{coveringAtInfinity\_of\_riffordN},\quad \texttt{coveringAtInfinity\_compact},
+\end{center}
+and $N_1=1$ (\texttt{riffordN\_one}). It was compiled from source on 8 December 2026 with Lean v4.30.0 against prebuilt Mathlib \hs{c5ea0035}; the axioms used are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. SHA-256 of the file:
+\begin{center}\hs{75af6daad9cd3c29bbfa0357319548f17c9f7fe8b4619558e69e081eda0691c7}\end{center}
+The formal proof takes a shorter route (an ultrafilter, real instead of integer relations, a Fej\'er-type kernel), so the lattice steps above were not themselves formalised; the statement was. The Lean $N_d$ is $\top$ when no $N$ works; only finite values are used.\par}
+
+\begin{proposition}\label{prop:nec}
+Let $0<l<1/2$. If every $z\in S^d$ outside a compact set is covered in $N$ rounds at level $l$, then $\Delta^N_{d-1}\ge l$.
+\end{proposition}
+\begin{proof}
+For $w\in[1,\infty)^{d-1}$, ordered, and $x$ large, the time covering $(w,x)$ covers $w$.
+\end{proof}
+Thus Theorem~\ref{thm:C} is sharp up to the case of equality $l'=l$.
+
+\section{Covering at infinity for \texorpdfstring{$d=5$}{d=5} in one round}\label{sec:T}
+
+\begin{theorem}[computer-assisted]\label{thm:T}
+Every $z\in S^5\setminus P_5$ (see \eqref{P5}) is covered in one round at level $1/7$.
+\end{theorem}
+
+The proof uses \cite[Theorem~1]{Rif} ($N_2=N_3=1$) and box certificates. The constants are not optimised. In \S\ref{sec:T}, $l$ is a level with $0<l<1/2$, equal to $1/7$ unless stated.
+
+\subsection{Interval lemmas}
+A runner with speed $s$ and phase $\varphi$ is \emph{bad} at $t$ if $\nn{\varphi+ts}<l$: open arcs of length $2l/s$ and period $1/s$.
+\begin{enumerate}
+\item[(F)] If $I$ is a closed interval, $0\le y\le(1-2l)/s$ and $|I|\ge 2l/s+2y$, then $I$ contains a closed interval of length $y$ free of bad times. (If $I$ meets two bad arcs it contains a whole gap between consecutive arcs; otherwise remove the one arc.)
+\item[(C)] For speeds $s_a\le\dots\le s_n$, let $q_i\le s_i/s_{i-1}$, $M_n\ge2l$ and $M_i\ge2l+2M_{i+1}/q_{i+1}$, and assume $M_{i+1}/q_{i+1}\le1-2l$. Then every closed interval of length at least $M_a/s_a$ contains a time good for all these runners. (Apply (F) successively with $y=M_{i+1}/s_{i+1}$.)
+\item[(U)] If $f$ runners have speeds $\ge s_0$, $2fl<1$ and $|I|(1-2fl)s_0>2fl$, some $t\in I$ is good for all. (The bad measure of one runner in $I$ is at most $2l|I|+2l/s$.)
+\end{enumerate}
+All three hold for arbitrary phases.
+
+\subsection{Box certificates}\label{ss:cert}
+Let $\omega=(1=\omega_1\le\omega_2\le\dots\le\omega_n)$ and $X\in\T^{n-1}$. A certificate for a root box and finite sets of integers asserts: \emph{for every $(\omega,X)$ in the box there are an allowed pair $(j,k)$ and $\tau\in[l,1-l]$ with $\nn{jX_i+(k+\tau)\omega_i}\ge l$ for $2\le i\le n$.} A box bounds $\omega_i$ (possibly from below only), $X_i\in[0,1]$ and the ratios $\omega_i/\omega_{i-1}$. A certificate is a binary tree. An inner node cuts one of these ranges, bounded or unbounded, at a point $v/S$ given in the certificate and strictly inside it, into two closed pieces. A leaf is empty by interval propagation, or gives an allowed pair $(j,k)$ with $j\ge1$ and $k\ge0$, a window $I=[T_1,T_2]\subset[l,1-l]$, an index $m$ and integers $\nu_2,\dots,\nu_m$ such that, with $\mathrm{lo}$, $\mathrm{hi}$ the bounds propagated from the box (and $\mathrm{hi}(\omega_i)$ finite for $i\le m$),
+\[
+j\,\mathrm{lo}(X_i)+(k+T_1)\,\mathrm{lo}(\omega_i)\ge\nu_i+l,\qquad j\,\mathrm{hi}(X_i)+(k+T_2)\,\mathrm{hi}(\omega_i)\le\nu_i+1-l\qquad(i\le m),
+\]
+and the runners $i>m$ satisfy the hypothesis of (U) (at most three runners) or of (C) on $I$, evaluated with lower bounds for the speeds and ratios. The first line makes runners $2,\dots,m$ good on all of $I$, by monotonicity; (U) or (C) then gives $\tau\in I$ good for the rest; so each leaf proves the assertion on its box, and the tree proves it on the root. All tests are exact integer inequalities in units $1/S$, $S=7\cdot2^{30}$. How the cut points are chosen is irrelevant to soundness. The propagation, the rounding, the format of the certificate file (the \emph{stream}) and the root data of every certificate are given in Appendix~\ref{app:spec}.
+
+\subsection{Two renormalisations}
+\begin{lemma}\label{lem:dil}
+Let $z\in S^5$ with $z_1\ge43$, $\omega_i=z_i/z_1$, and suppose that for every $X\in\T^4$ there are $j\in\{1,\dots,5\}$, $k\in\{0,1\}$, $\tau\in[1/7,6/7]$ with $\nn{jX_i+(k+\tau)\omega_i}\ge1/7$ $(2\le i\le5)$. Then $z$ is covered in one round.
+\end{lemma}
+\begin{proof}
+Put $g=(z_1-1)/7\ge6$, $p=\lceil g\rceil$, $X_i=p\,\omega_i$, $r=jp+k$. Then $g\le r\le5p+1<5g+6\le6g$, so $\lambda=(r+\tau)/z_1\in[1/7,6/7]$; moreover $\lambda z_1=r+\tau$ and $\lambda z_i=jX_i+(k+\tau)\omega_i+{}$integer.
+\end{proof}
+
+For a list $P$ of three pairs $(j,k_j)$, $j=1,2,3$, let $D[P]$ be the certificate statement with $n=4$, root $\omega_i\in[1,\infty)$ unbounded, $X\in\T^3$, level $1/7$. Shifting $X$ by $c\,\omega$ shows that $D[\{(j,m_j)\}]$, for integers $m_j$, depends only on $(a,b)=(m_2-2m_1,\,m_3-3m_1)$.
+
+\begin{proposition}[certificates]\label{prop:D}
+$D[P]$ holds for the six lists
+\[(k_1,k_2,k_3)=(0,0,0),\ (1,0,0),\ (1,1,0),\ (1,1,1),\ (1,1,2),\ (1,2,2).\]
+\end{proposition}
+These represent the six classes (data in Table~\ref{tab:D})
+\[(a,b)\in\mathcal S=\{(0,0),(-2,-3),(-1,-3),(-1,-2),(-1,-1),(0,-1)\}.\]
+
+\begin{lemma}\label{lem:A}
+If $z_1\ge 9/2$ and $z_2\ge\frac{12}{5}z_1$, then $z\in S^5$ is covered in one round.
+\end{lemma}
+\begin{proof}
+Let $\omega=z/z_1$, so $\omega_2\ge12/5$.
+
+\emph{Choice of a list.} Let $X_2$ be real, $u=(\omega_2-1)/7\ge1/5$, and choose $m_1\in\Z$ with $v=m_1-X_2\in[u,u+1]$. We claim that some $(a,b)\in\mathcal S$ satisfies, with $(c_1,c_2,c_3)=(0,a,b)$ and $m_j=jm_1+c_j$,
+\begin{equation}\label{W}
+u\le m_j-jX_2=jv+c_j\le 6u\qquad(j=1,2,3).
+\end{equation}
+Let $V_{ab}(u)=\bigcap_j[(u-c_j)/j,(6u-c_j)/j]$; we need $[u,u+1]\subset\bigcup_{\mathcal S}V_{ab}(u)$. For $u\ge1$, $V_{00}=[u,2u]$ suffices. For $u\in[1/5,1]$ all endpoints are affine in $u$ and their order changes only at $u\in\{\frac15,\frac29,\frac14,\frac13,\frac38,\frac25,\frac49,\frac12,\frac35,\frac23,1\}$; exact rational evaluation at these $11$ points and the $10$ midpoints shows no gap.
+
+\emph{Renormalisation.} Let $w_i=\omega_{i+1}/\omega_2$ and $Z_i=X_{i+1}-X_2w_i$ $(i=2,3,4)$. Proposition~\ref{prop:D} gives $j$ and $\sigma\in[1/7,6/7]$ with $\nn{jZ_i+(m_j+\sigma)w_i}\ge1/7$. Put $\tau=(m_j+\sigma-jX_2)/\omega_2$. Then $jX_2+\tau\omega_2=m_j+\sigma$ and $jX_{i+1}+\tau\omega_{i+1}=jZ_i+(m_j+\sigma)w_i$, and \eqref{W} gives $\tau\omega_2\in[\omega_2/7,6\omega_2/7]$. So for every $X$ there are $j\le3$ and $\tau\in[1/7,6/7]$ with $\nn{jX_i+\tau\omega_i}\ge1/7$.
+
+\emph{Conclusion.} Let $g=(z_1-1)/7\ge1/2$, $p=\lceil g\rceil$, $X=p\,\omega$. Then $\lambda=(jp+\tau)/z_1$ is good, $\lambda\ge1/7$, and $\lambda\le6/7$ because $3\lceil g\rceil\le 6g$.
+\end{proof}
+
+\subsection{Large gaps}
+\begin{lemma}\label{lem:G1}
+Let $z\in S^5$, $A^*=\{x:\nn x,\nn{2x},\nn{3x}\ge1/7\}$, $c=z_1/7$, and let $[t_0,t_1]\subset(A^*+\Z)\cap[c,2c]$ have length $\ell$. If $z_2/z_1\ge 13/(7\ell)$, then $z$ is covered in one round. In particular this applies if $z_2\ge39z_1$, or if $z_1\ge3$ and $z_2\ge13z_1$.
+\end{lemma}
+\begin{proof}
+With $\theta=z_1/z_2$ there is an integer $n\ge0$ with $t_0\le n\theta$ and $(n+\frac67)\theta\le t_1$. Apply $D[(0,0,0)]$ to $\omega'=(1,z_3/z_2,z_4/z_2,z_5/z_2)$ with phases $n\omega'$ to get $j\le3$, $\sigma$, and put $\lambda=(jn+\sigma)/z_2$. The runners $z_2,\dots,z_5$ are good. Also $\lambda z_1=jx$ with $x=n\theta+\sigma\theta/j\in[t_0,t_1]$, so $\nn{\lambda z_1}\ge1/7$ and $\lambda=jx/z_1\in[j/7,2j/7]$.
+
+Here $A^*\bmod 1=[\frac17,\frac27]\cup[\frac8{21},\frac37]\cup[\frac47,\frac{13}{21}]\cup[\frac57,\frac67]$. For every $c\ge1/7$ one may take $\ell=1/21$: this is clear for $c\ge8/7$, and on $[1/7,8/7]$ the longest available length is piecewise linear with breakpoints in $\frac1{126}\Z$, with minimum $1/21$ over those points (exact evaluation). For $c\ge3/7$ one may take $\ell=1/7$, using $[\frac57,\frac67]$, $[\frac87,\frac97]$, or a translate of $[\frac17,\frac27]$.
+\end{proof}
+
+\begin{proposition}[certificates C1, C2]\label{prop:D4}
+$\Delta^1_4\ge13/80$.
+\end{proposition}
+\begin{proof}
+Let $\ell=(2^{30}+147640574)/S>13/80$. Certificate C1: the statement $D[(0,0,0)]$ at level $\ell$. Certificate C2: for all $(z_1,\dots,z_4)\in S^4$ with $z_1\le 48/5$ there is $\tau\in[\ell,1-\ell]$ with $\nn{\tau z_i}\ge\ell$ ($n=5$, $X=0$). For $z_1\ge48/5$ let $u=\ell(z_1-1)$, $a=\lceil u\rceil$, and apply C1 to $w=z/z_1$ with $X=aw$; then $\lambda=(ja+\sigma)/z_1$ is good, $\lambda\ge\ell$, and $\lambda\le1-\ell$ because $z_1\ge1+3/(1-4\ell)$.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+$z\in S^5$ is covered in one round if $z_3>28z_2$, or $z_4\ge\frac{15}2z_3$, or $z_5\ge\frac{80}{11}z_4$.
+\end{lemma}
+\begin{proof}
+If $\lambda_0$ covers $(z_1,\dots,z_g)$ in one round at level $1/7+\varepsilon$, then every $\lambda$ with $|\lambda-\lambda_0|\le\varepsilon/z_g$ covers them at level $1/7$ and lies in $[1/7,6/7]$. This interval $I$ has length $2\varepsilon/z_g$. For $g=2$ use $N_2=1$ ($\varepsilon=\frac14-\frac17$) and (U) for three runners; for $g=3$ use $N_3=1$ ($\varepsilon=\frac15-\frac17$) and (C) for two; for $g=4$ use Proposition~\ref{prop:D4} ($\varepsilon=\frac{13}{80}-\frac17$) and (F) for one.
+\end{proof}
+
+\subsection{The core box and the proof}
+\begin{proposition}[certificate CORE]\label{prop:core}
+Let $n=5$, level $1/7$, $j\in\{1,\dots,5\}$, $k\in\{0,1\}$, and let the root be $\omega_2\le12/5$, $\omega_3/\omega_2\le28$, $\omega_4/\omega_3\le15/2$, $\omega_5/\omega_4\le80/11$, $X\in\T^4$. The certificate statement of \S\ref{ss:cert} holds on this box.
+\end{proposition}
+The certified box has its caps rounded up in units $1/S$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:T}]
+Let $z\in S^5\setminus P_5$. If one of the four ratio bounds of $P_5$ fails, use Lemma~\ref{lem:G1} ($z_2>39z_1$) or Lemma~\ref{lem:gaps}. Otherwise $z_1>43$ and the ratio bounds hold. If $z_2\ge\frac{12}5z_1$ use Lemma~\ref{lem:A}; if not, $\omega=z/z_1$ lies in the box of Proposition~\ref{prop:core}, and Lemma~\ref{lem:dil} applies.
+\end{proof}
+
+\section{\texorpdfstring{$N_5=2$}{N5 = 2}}\label{sec:N5}
+
+\begin{theorem}[computer-assisted]\label{thm:N5}
+$N_5=2$.
+\end{theorem}
+
+\subsection*{Lower bound} This is due to Rifford, who states that he checked $N_5\ge2$ by computer \cite[\S1]{Rif}. An explicit point, with exact integer verification, is $z=(28,40,47,54,67)/11$: there is no good $\lambda\in[1/7,6/7]$, while $\lambda=1507/1000$ is good.
+
+\subsection*{Upper bound}
+By Theorem~\ref{thm:T} only $z\in P_5$ remains. Put $\omega=z/z_1$. If $s=r+\tau$ with $r\in\Z$, $\tau\in[1/7,6/7]$, and $\nn{s\omega_i}\ge1/7$ for $i\ge2$, then $\lambda=s/z_1$ satisfies the five conditions on the $z_i$; and $\lambda\in[\kappa+\frac17,\kappa+\frac67]$ for all $z_1\in[\alpha,\beta]$ if
+\begin{equation}\label{round}
+7r+1\ge(7\kappa+1)\beta,\qquad 7r+6\le(7\kappa+6)\alpha .
+\end{equation}
+The cases are the following; they exhaust $P_5$ since the intervals $[7a-6,7a+1]$, $2\le a\le6$, cover $[8,43]$.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$z_1$ & further condition & proof & times\\
+\midrule
+$\ge9/2$ & $z_2\ge\frac{12}5z_1$ & Lemma~\ref{lem:A} & round 1\\
+$\ge3$ & $z_2\ge13z_1$ & Lemma~\ref{lem:G1} & round 1\\
+$[7a-6,7a+1]$ & $z_2\le\frac{12}5z_1$ & certificate $s_a$: $r\in\{a,\dots,6a-6\}$ & round 1\\
+$[9/2,8]$ & $z_2\le\frac{12}5z_1$ & certificate \textsf{omA}: $r\in\{1,2,3\}$ & round 1\\
+$[10/3,9/2]$ & $z_2\le13z_1$ & certificate \textsf{omB}: $r\in\{1,2,5\}$ & rounds 1, 2\\
+$[1,10/3]$ & --- & certificate \textsf{zf}: $\lambda=r+\tau$, $r\in\{0,1\}$ & rounds 1, 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the certificates $s_a$, \textsf{omA}, \textsf{omB} the statement is: for every $\omega$ in the box there are $r$ in the list and $\tau$ with $\nn{(r+\tau)\omega_i}\ge1/7$; \eqref{round} holds for each listed $r$ with the stated rounds. The certified boxes are $\omega_2\le12/5$ with $\omega_3,\omega_4,\omega_5$ unbounded ($s_a$), $\omega_2\le10$ with the ratio caps of $P_5$ (\textsf{omA}, more than the table needs), and $\omega_2\le13$ with the caps (\textsf{omB}). (The names $s_a$, \textsf{omA}, \textsf{omB}, \textsf{zf} are labels only.) The box of \textsf{zf} is $z\in P_5$, $z_1\le10/3$, in the coordinates $(1,z_1,\dots,z_5)$. The leaf rules are those of \S\ref{ss:cert} with $X=0$; the phases of the fast runners are arbitrary there, so the integer shift $r$ is allowed. \qed
+
+\section{When is \texorpdfstring{$N_d$}{Nd} finite?}\label{sec:E}
+
+Write $v=(v_0,\dots,v_d)=(1,z)$. Call $z$ \emph{tight} if $\sup_\lambda\min_k\nn{\lambda v_k}=\delta_d$.
+
+\begin{lemma}\label{lem:I}
+If $d\ge2$ and $z\notin\mathbb Q^d$, then $\sup_\lambda\min_k\nn{\lambda v_k}\ge\Delta^\infty_{d-1}$.
+\end{lemma}
+\begin{proof}
+This is known in substance \cite[Lemma~8]{BHK}, \cite[Lemma~3.3]{GK}. The closure of $\{\lambda v\bmod1\}$ is the subtorus given by a rational subspace $L\ni v$ of dimension at least $2$. Take $e\in L\setminus\{0\}$ with $e_0=0$, and the largest $t$ with $\min_{e_k\ne0}|v_k+te_k|\le1$. Then $c=v+te\in L$ has $c_0=1$, all $|c_k|\ge1$, and $|c_{k_1}|=1$ for some $k_1\ne0$. The remaining $|c_k|$ form a tuple in $[1,\infty)^{d-1}$, and $\lambda c\bmod1$ lies in the orbit closure of $v$.
+\end{proof}
+
+Let $z^*\in\mathbb Q^d$ be tight, $v^*=(1,z^*)$, $q$ the least positive integer with $qv^*$ integral. The set $\Theta$ of $\theta\in[0,q)$ with $\min_k\nn{\theta v^*_k}=\delta_d$ is finite. For $\theta\in\Theta$ let $A_\pm(\theta)=\{k:\theta v^*_k\equiv\pm\delta_d\pmod 1\}$; both are non-empty, and $\theta\mapsto q-\theta$ exchanges them.
+
+\begin{definition}
+$z^*$ satisfies the \emph{order condition} if for every $u\in\R^{d+1}$ there is $\theta\in\Theta$ with $\min_{A_+(\theta)}u_k\ge\max_{A_-(\theta)}u_k$.
+\end{definition}
+It holds as soon as some $\theta$ has $A_+(\theta)=\{p\}$, $A_-(\theta)=\{r\}$: use $\theta$ if $u_p\ge u_r$ and $q-\theta$ otherwise.
+
+\begin{theorem}\label{thm:L}
+Let $z^*\in\mathbb Q^d$ be tight with all $z^*_k>1$.
+\begin{enumerate}
+\item[(a)] If the order condition holds, all $z$ near $z^*$ are covered at level $\delta_d$ in a bounded number of rounds.
+\item[(b)] If it fails at $u$ $($normalised by $u_0=0)$ and $\eta_k=u_kz^*_k$, then for every $N$ the tuple $z^*+\varepsilon\eta$ is not covered in $N$ rounds for all small $\varepsilon>0$. Hence no finite $N$ exists, that is, $N_d=\infty$ in the sense of the introduction.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $\delta=\delta_d$ and fix $\mu>0$ smaller than $2\delta$, than $1-2\delta$, and than every $\nn{\theta v^*_k}-\delta$ with $\theta\in\Theta$ and $k\notin A_+\cup A_-$. Write $z=z^*+\eta$, $\eta_0=0$, $u_k=\eta_k/v^*_k$, $\lambda=\theta+jq+s$. Then
+\[
+\lambda v_k\equiv\theta v^*_k+D_k\pmod1,\qquad D_k=v^*_k(s+\lambda u_k).
+\]
+If all $|D_k|<\mu$, then $\min_k\nn{\lambda v_k}\ge\delta$ if and only if $D_k\ge0$ on $A_+$ and $D_k\le0$ on $A_-$; for $\lambda>0$ some $s$ can satisfy this only if $\min_{A_+}u\ge\max_{A_-}u$.
+
+(a) Choose $\theta$ for $u$, put $a=\max_{A_-(\theta)}u$ and $\lambda=\theta/(1+a)$, so $s=-\lambda a$ and $j=0$. Then $D_k=v^*_k\lambda(u_k-a)$ has the required signs and is small with $\eta$.
+
+(b) A time $\lambda\le N$ good for $z^*+\varepsilon\eta$ has $\min_k\nn{\lambda v^*_k}\ge\delta-O(N\varepsilon)$ and $\lambda\ge\delta$. So for small $\varepsilon$ it is $\theta+jq+s$ with all $|D_k|<\mu$, and the displayed equivalence forces $\min_{A_+}u\ge\max_{A_-}u$, contrary to the choice of $u$.
+\end{proof}
+
+\begin{theorem}\label{thm:E}
+Let $d\ge2$ and $N_{d-1}<\infty$. Then $N_d<\infty$ if and only if $\Delta^\infty_d=\delta_d$ and every tight $z\in[1,\infty)^d$ (necessarily rational, by Lemma~\ref{lem:I}) satisfies the order condition.
+\end{theorem}
+\begin{proof}
+A tight $z$ is rational by Lemma~\ref{lem:I}, since $\Delta^\infty_{d-1}\ge\delta_{d-1}>\delta_d$; and all $z_k>1$, since otherwise $(1,z)$ has at most $d$ distinct entries and $N_{d-1}<\infty$ gives level $\delta_{d-1}$. So necessity is Theorem~\ref{thm:L}(b) (LRC being obviously necessary). Sufficiency: Theorem~\ref{thm:C} covers the $z$ with $\max z_i>R$. On $[1,R]^d$, a non-tight $z$ has a time with $\min_k\nn{\lambda v_k}>\delta_d$, which serves a neighbourhood; a tight $z$ has a neighbourhood by Theorem~\ref{thm:L}(a). Take a finite subcover.
+\end{proof}
+
+\begin{remark}
+The same compactness argument, by induction on $d$ and without any hypothesis, shows that for every $l<\Delta^\infty_d$ there is a finite, non-effective $N$ covering all of $[1,\infty)^d$ at level $l$. Equality is where tight tuples matter.
+\end{remark}
+
+For a tuple $w$ of positive integers let $\mathrm{ML}(w)=\sup_t\min_i\nn{tw_i}$. Consider the following statement.
+\begin{itemize}
+\item[(T7)] Every set of seven distinct positive integers with $\mathrm{ML}\le1/8$ is a positive multiple of one of
+\[
+\{1,2,3,4,5,6,7\},\quad\{1,2,3,4,5,7,12\},\quad\{1,4,5,6,7,11,13\}.
+\]
+\end{itemize}
+
+\begin{theorem}[conditional on (T7)]\label{thm:N6}
+If \textup{(T7)} holds, then $N_6<\infty$ $($eight runners$)$. No bound is obtained.
+\end{theorem}
+\begin{proof}
+$N_5<\infty$ by Theorem~\ref{thm:N5}. A $7$-tuple of positive integers with a repeated entry has at most six distinct entries, so $\mathrm{ML}\ge1/7>1/8$ by the case of seven runners, due to Barajas and Serra \cite{BS}. (An unrefereed note \cite{HChen} reports a gap in the written justification in \S6.6 of \cite{BS}, states that the theorem is unaffected, and proposes a repair; we have not verified the repair. Rosenfeld also records that the computer-assisted method of \cite{Ros} applies to this case; that argument builds on the cases with fewer runners, not on \cite{BS}.) Hence \textup{(T7)} describes all integer $7$-tuples with $\mathrm{ML}\le1/8$, repetitions allowed; the three sets have $\mathrm{ML}=1/8$. Rational tuples scale to integer ones, and irrational $z$ satisfy $\sup\ge\Delta^\infty_5=1/7$ (Lemma~\ref{lem:I}). Hence $\Delta^\infty_6=1/8$, and, the unit runner being the slowest, the tight $z$ are, up to order,
+\[
+(2,3,4,5,6,7),\qquad(2,3,4,5,7,12),\qquad(4,5,6,7,11,13).
+\]
+At $\theta=1/8$, in each of the three shapes no speed is divisible by $8$, exactly one is $\equiv1$ and exactly one is $\equiv7\pmod8$. So $\theta\in\Theta$ with $|A_+|=|A_-|=1$, the order condition holds, and Theorem~\ref{thm:E} applies.
+\end{proof}
+
+\subsection*{Status of (T7)}
+(T7) has been announced twice, in unrefereed computer-assisted work. Marshall \cite[Theorem~B2]{Mar} states it in the form: a $7$-tuple of positive integers with $\mathrm{ML}\le1/8$ is a dilate of a permutation of one of the three tuples above; the cited directory describes its content as produced with an AI system and not reviewed by a human referee. Yi, Gill, Kim and Bu \cite{YGKB} state that Supplements A--C of their preprint classify the primitive sets of seven distinct positive integers with $\mathrm{ML}<1/7$ (namely $\{1,\dots,6,7s\}$ and $27$ further sets; Theorem~15.9 there), and Corollary~15.10 there states that a set of seven positive integers with $\mathrm{ML}=1/8$ is a dilate of one of the three sets of (T7). No value below $1/7$ listed in their Theorem~15.9 is smaller than $1/8$, so this is (T7). We have read neither proof, and we have not checked the list of the $27$ sets. We therefore state Theorem~\ref{thm:N6} conditionally.
+
+\begin{example}
+For $z^*=(2,\dots,7)$ one has $A_+(1/8)=\{0\}$ (the speed $1$) and $A_-(1/8)=\{6\}$ (the speed $7$). Take $z=z^*+\eta$ and $u_k=\eta_k/v^*_k$. If $u_6\le 0$, the proof of Theorem~\ref{thm:L}(a) takes $\lambda=\tfrac18/(1+u_6)$, which puts the speed $v_6=7+\eta_6$ at exactly $7/8$; if $u_6>0$ one uses $\theta=7/8$ instead. Every nearby $z$ is thus covered in the first round.
+\end{example}
+
+\begin{remark}
+There is a second route to $N_5<\infty$ not using \S\S\ref{sec:T}--\ref{sec:N5}: Theorem~\ref{thm:E} with $d=5$, using $N_4=2$ \cite{Rif} and the statement that six \emph{distinct} positive integer speeds with $\mathrm{ML}\le1/7$ are a multiple of $\{1,\dots,6\}$ (repeated speeds are handled by LRC for at most five speeds). That statement is announced in \cite{YGKB}, as a consequence of the classification of the sets with $\mathrm{ML}<1/6$ in Theorem~1.10 there, and in \cite[Theorem~B1]{Mar}. A Lean proof of it by the present author is archived \cite{Six}, but that theorem has not been rebuilt from a clean checkout. We do not rely on this route.
+\end{remark}
+
+\section{Computations}\label{sec:comp}
+
+Certificates are produced by C generators and checked leaf by leaf by two programs, one in Rust (128-bit integers, overflow checks) and one in C (checked 128-bit and big-integer arithmetic). Soundness does not depend on the generators. All reported certificates are complete: no unproved box remains, and both checkers accept with equal node and leaf counts. The two checkers implement one written specification (\S\ref{ss:cert} and Appendix~\ref{app:spec}), so they guard against coding errors and not against an error in the specification. The C checkers enforce the header and root box of the statement used (partly through command-line expectations), and so does the Rust checker of \S\ref{sec:N5} (\texttt{verify\_n5.rs}); the other Rust checkers check the tree against what the stream declares. Large streams are piped and not stored; their SHA-256 values are recorded and the streams can be regenerated. A \emph{slab} is a subinterval of the root range of $\omega_2$, certified by its own stream; consecutive slabs cover the range.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{llrl}
+\toprule
+statement & $(k_1,k_2,k_3)$ & leaves & SHA-256 of the stream\\
+\midrule
+D & $(0,0,0)$ & 324,108 & \hs{785da39289403e911dd526fc6465d1f5daf81ba7b4979eef92f9a9e1a281a8b6}\\
+D & $(1,0,0)$ & 2,271,954 & \hs{94a44569f07235fb4c57817e39b694d26c1f64119a1b9903844ab45cd952ee7f}\\
+D & $(1,1,0)$ & 4,595,206 & \hs{519d49c511c3a4e69d575d71595bc8cfaa5bfbb2538db7caf6cc168ca8db6079}\\
+D & $(1,1,1)$ & 11,242,111 & \hs{affa3aec222ae5e63147bf6dc203608be1fb8917bd0607292c9938ba2102a0d5}\\
+D & $(1,1,2)$ & 6,776,109 & \hs{b4f829a26f1bb30078e8d25bf7d2b86d20f2e061dce79d4623ae38b77ae5bf9c}\\
+D & $(1,2,2)$ & 11,306,413 & \hs{0849bc6895a1642fb7a3e10f336e850b3a3288f108f13d07860611edda53a1dd}\\
+D, 2nd tree & $(0,0,0)$ & 349,602 & \hs{2cf6b0d423d5fff574461083f775c56262392585928d122ad1286600e415e11b}\\
+C1 & --- & 1,945,577 & \hs{d0b48c1067f3d4b1a5d5070b9d5a821fe11758d610beadda44e741d537d98c7b}\\
+C2 & --- & 8,211,244 & \hs{6223f0bcba1eab506e1b6b3c618368de3b866feb8b70e31f3f4e29580d2e34ce}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Certificates of Propositions~\ref{prop:D} and~\ref{prop:D4}. For the D rows the unbounded root box $\omega_i\in[1,\infty)$, $X\in\T^3$, the level and the pair list are enforced by \texttt{v2core\_d.c} (\texttt{--root dil}). Either tree for $(0,0,0)$ may be used.}\label{tab:D}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+certificate & slabs & leaves & nodes\\
+\midrule
+CORE (Prop.~\ref{prop:core}) & 28 & 1,428,349,627 & 2,856,699,226\\
+\textsf{zf} & 40 & 1,003,597,772 & 2,007,195,504\\
+\textsf{omA} & 13 & 4,704,452 & 9,408,891\\
+\textsf{omB} & 14 & 11,650,806 & 23,301,598\\
+$s_2,\dots,s_6$ & 20 & 27,317,861 & 54,635,702\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Slabbed certificates. Tiling of each root box by its slabs is checked from the verifier outputs. Maximal depth: $51$ (CORE), $59$ (Section~\ref{sec:N5}).}
+\end{table}
+
+\noindent Per-slab ranges, counts and stream hashes are in two manifests with SHA-256
+\begin{center}
+CORE: \hs{c96e1f5e89b86fb6a4b37606674c455dcf9a63899cd1af08149419d1bb28de1c}\\
+$N_5$: \hs{0bcbf5451a86b38aace176780cc21ca1fe28087f596d63b6b7ecf3fbe59e5ea6}
+\end{center}
+The CORE streams total about $60$\,GB (about five hours of wall time), those of \S\ref{sec:N5} about $47$\,GB (about $16$ core-hours); the others take seconds to minutes.
+
+\subsection*{Checker sources (SHA-256)}
+\begin{center}\scriptsize
+\begin{tabular}{ll}
+CORE: \texttt{verify\_core.rs} & \hs{009529c71ff9c483e4f9f1b2d002e76584b86d95d285412f59562aec12cbcd5c}\\
+CORE: \texttt{v2core.c} & \hs{26daf454938b86d05142928192f63b30b34956d201a586c1de3e19c756426037}\\
+D: \texttt{verify\_core\_h.rs} & \hs{016c99f4862aa5305d244848ed8557e63cb3b0465c1777e3d0d0c81184707550}\\
+D: \texttt{v2core\_d.c} & \hs{40707771c58f0713aa1015e0a96b23a33343f97e6177e2dfa7df2401a06f983a}\\
+C1, C2: \texttt{verify\_sc.rs} & \hs{24cf59746b623115d098b3f2719e7944f97d7cf2d50ea4c9106c2ee4ac6a8f30}\\
+C1, C2: \texttt{v2core\_sc.c} & \hs{8e45f3bbbb619e1f5abf8a1d23df6368d34eb1678f747e8dee4c531d683c2c5a}\\
+\S\ref{sec:N5}: \texttt{verify\_n5.rs} & \hs{df757fd3a99c12e0ab750c2687a18131cf351f1fd2592797599bed7e62498871}\\
+\S\ref{sec:N5}: \texttt{v2n5.c} & \hs{6117c1a15fec1253002f9c7721eb768365b495bbf61cef9f80c22b21f8965a89}
+\end{tabular}
+\end{center}
+
+\subsection*{Controls}
+The checkers were run on deliberately damaged inputs: weakened union and cascade rules, dilations or rounds outside the declared list, raised level, altered root or caps, truncated or empty streams, and random byte corruptions. Damage that changes what is proved was rejected or reported incomplete by the checker responsible for the corresponding test; some corruptions fall in slack or unread bytes and are accepted. The controls were run on selected certificates and sub-boxes, not on every certificate. As evidence only, the generators sample points inside leaves (no violation found).
+
+\subsection*{Reproducibility}
+Sources, run scripts and manifests are available from the author. Each run is a generator whose output is piped to both checkers and to \texttt{shasum}; the D certificates, for instance, are reproduced and checked by one script (\texttt{run\_d.sh}).
+
+\section{Dependencies and limitations}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+result & Lean & computer-assisted & written proof only & cited\\
+\midrule
+Theorem~\ref{thm:C}, Cor.~\ref{cor:C} & yes, clean compile & --- & --- & ---\\
+Prop.~\ref{prop:nec} & no & --- & yes & ---\\
+Theorem~\ref{thm:T} & no & D, C1, C2, CORE; two finite exact checks & reductions, leaf rules & $N_2=N_3=1$\\
+Theorem~\ref{thm:N5}, $\le2$ & no & the above; $s_a$, \textsf{omA}, \textsf{omB}, \textsf{zf} & case split & $N_2=N_3=1$\\
+Theorem~\ref{thm:N5}, $\ge2$ & no & one exact witness & --- & due to Rifford\\
+Theorems~\ref{thm:L}, \ref{thm:E} & only Thm.~\ref{thm:C} & --- & yes & Lemma~\ref{lem:I} (reproved)\\
+Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & Theorems~\ref{thm:L}, \ref{thm:E}, residues & seven runners; \textbf{hypothesis (T7)}, not verified here\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{What each result rests on.}\label{tab:deps}
+\end{table}
+
+\begin{itemize}
+\item Of the new statements, only Theorem~\ref{thm:C} and Corollary~\ref{cor:C} are kernel-checked as a whole. (The Lean file also reproves the known equality $N_1=1$.) The conclusion $N_6<\infty$ depends on (T7) and on our computations.
+\item The compact set of Theorem~\ref{thm:C} and the bound on $N_6$ are not effective. The constants in $P_5$ are what the proofs give.
+\item Theorem~\ref{thm:T} is not a new case of LRC (seven runners is \cite{BS}), and eight runners is also known \cite{Ros}; the new information concerns the time.
+\item The comparison with the literature is limited. We have not found the statements of Theorems~\ref{thm:C}--\ref{thm:N6} in the sources we consulted; several were consulted only in part, and citing papers were not systematically searched.
+\end{itemize}
+
+\appendix
+\section{Specification of the certificate checkers}\label{app:spec}
+This appendix restates what the checkers test; it completes \S\ref{ss:cert}.
+
+\subsection*{Numbers and boxes}
+Put $E=30$, $S=7\cdot2^E$ and $L=2^E+\mu$, so the level is $l=L/S$: $\mu=0$ gives $1/7$, and $\mu=147640574$ gives the level $\ell$ of Proposition~\ref{prop:D4}. All bounds are integers in units $1/S$. A box consists of $w^-_i\ge S$ and $w^+_i\le\infty$ for $\omega_i$ $(2\le i\le n)$; $x^-_i,x^+_i$ for $X_i$, with root values $0$ and $S$ (both $0$ in the zero-phase case); and, for $3\le i\le n$, bounds $a_i\ge S$ and $b_i\le\infty$ for $q_i=\omega_i/\omega_{i-1}$ (root default $a_i=S$, $b_i=\infty$). Set $a_2=S$, $b_2=\infty$.
+
+\subsection*{Propagation}
+Start with $\mathrm{lo}_1=\mathrm{hi}_1=S$, $\mathrm{lo}_i=w^-_i$, $\mathrm{hi}_i=w^+_i$. Let $K_{\max}=2^{56}$ (a guard against overflow). The box is declared empty if $a_i>b_i$ for some $i$. Otherwise, one forward pass $i=2,\dots,n$:
+\begin{align*}
+\mathrm{lo}_i&\leftarrow\max\bigl(\mathrm{lo}_i,\ \min(K_{\max},\lfloor \mathrm{lo}_{i-1}a_i/S\rfloor)\bigr),\\
+\mathrm{hi}_i&\leftarrow\min(\mathrm{hi}_i,h),\quad h=\lceil \mathrm{hi}_{i-1}b_i/S\rceil\quad(\text{only if }b_i,\mathrm{hi}_{i-1}<\infty\text{ and }h\le K_{\max});
+\end{align*}
+then one backward pass $i=n,\dots,3$:
+\begin{align*}
+\mathrm{hi}_{i-1}&\leftarrow\min(\mathrm{hi}_{i-1},\lceil \mathrm{hi}_i S/a_i\rceil)\quad(\mathrm{hi}_i<\infty),\\
+\mathrm{lo}_{i-1}&\leftarrow\max(\mathrm{lo}_{i-1},\lfloor \mathrm{lo}_iS/b_i\rfloor)\quad(b_i<\infty).
+\end{align*}
+The box is also empty if $\mathrm{lo}_i>\mathrm{hi}_i$ for some $i\ge2$. Finally $Q_i=\max(a_i,\lfloor \mathrm{lo}_iS/\mathrm{hi}_{i-1}\rfloor)$ for $i\ge3$ ($Q_i=a_i$ if $\mathrm{hi}_{i-1}=\infty$). Lower bounds are rounded down and upper bounds up, so every point of the box satisfies $\mathrm{lo}_i\le S\omega_i\le\mathrm{hi}_i$ and $S q_i\ge Q_i$. The phase bounds are not propagated: $\mathrm{lo}(X_i)=x^-_i$, $\mathrm{hi}(X_i)=x^+_i$.
+
+\subsection*{Leaf tests}
+A leaf carries $m\in\{1,\dots,n\}$, $j,k$, $T_1,T_2$ and $\nu_2,\dots,\nu_m$. It is rejected if the box is empty. One requires: $j\ge1$ in the set $J$; $0\le k\le K$, and $k$ in the list prescribed for the statement, if any; $L\le T_1\le T_2\le S-L$; and for $2\le i\le m$, with $\mathrm{hi}_i<\infty$,
+\begin{align*}
+S^2\nu_i+SL&\le j\,x^-_iS+(Sk+T_1)\,\mathrm{lo}_i,\\
+j\,x^+_iS+(Sk+T_2)\,\mathrm{hi}_i&\le S^2(\nu_i+1)-SL.
+\end{align*}
+Let $f=n-m$ be the number of remaining (fast) runners. The two leaf types are as follows.
+\begin{itemize}
+\item[(U)] $f\le3$, and if $f\ge1$: $S>2fL$ and $(T_2-T_1)(S-2fL)\,\mathrm{lo}_{m+1}>2fLS^2$.
+\item[(C)] $f\ge1$. Put $P_n=2L$ and, for $i=n-1$ down to $m+1$, require $P_{i+1}S\le(S-2L)\,Q_{i+1}$ and put $P_i=2L+\lceil 2P_{i+1}S/Q_{i+1}\rceil$. Then require $(T_2-T_1)\,\mathrm{lo}_{m+1}\ge P_{m+1}S$.
+\end{itemize}
+Here $P_i/S$ is an upper bound for a valid $M_i$ in lemma (C), and runner $i\ge2$ has speed $\omega_i$ and phase $jX_i+k\omega_i$ in the variable $\tau$.
+
+\subsection*{Stream format}
+Multi-byte integers are signed and little-endian; $2^{63}-1$ denotes $\infty$. The header is: four ASCII bytes \texttt{RIF1} or \texttt{RIF2}; one byte each for $n$, $E$, $K$; two bytes (low first) for the bit mask of $J$ (bit $j$ set if $j\in J$); $\mu$ (8 bytes); one byte of flags; then $w^-_i,w^+_i$ (8 bytes each) for $i=2,\dots,n$; and, for \texttt{RIF2} only, $a_i,b_i$ for $i=3,\dots,n$. In \texttt{RIF1} the ratio bounds are the defaults, and ratio cuts and (C) leaves are not allowed. Flag bit $0$ (value $1$) declares a pair list: $J=\{1,2,3\}$ and a leaf with dilation $j$ must have $k=k_j$, where $k_1,k_2,k_3$ are the flag bits $2$--$3$, $4$--$5$, $6$--$7$. Flag bit $1$ (value $2$) declares zero phases. Finite root values and cut points lie in $[0,2^{52}]$. Each stream used here holds exactly one certificate and nothing after it.
+
+The tree follows in preorder; each node starts with a tag byte.
+\begin{itemize}
+\item \texttt{S}: one byte $c$ and a cut point $v$ (8 bytes). The coordinate is $\omega_c$ if $2\le c\le n$, $X_i$ $(2\le i\le n)$ if $c=16+i$, and $q_i$ $(3\le i\le n)$ if $c=32+i$. One requires that $v$ lie strictly between the current lower and upper bounds of that coordinate (the declared ones, not the propagated ones). Two subtrees follow: first with upper bound $v$, then with lower bound $v$.
+\item \texttt{L}, \texttt{C}: a leaf of type (U) resp.\ (C): bytes $m,j,k$; $T_1,T_2$ (8 bytes each); $\nu_2,\dots,\nu_m$ (4 bytes each; the C checkers also reject $\nu_i<0$).
+\item \texttt{E}: no data; accepted only if propagation declares the box empty.
+\item \texttt{R}: marks an unproved box. A certificate containing one is not accepted as a proof.
+\end{itemize}
+A stream must be complete (no premature end).
+
+\subsection*{Root data of the certificates}
+Ratio caps $c$ are entered as $\lceil cS\rceil$, as are the upper ends of $\omega_2$. Bounds not listed are the defaults ($\omega_i\in[1,\infty)$, ratios free). ``$X=0$'' means flag bit $1$. Rounds not listed are all of $0,\dots,K$.
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+certificate & format, $n$ & $J$ & $K$; rounds & phases, $\mu$ & root bounds\\
+\midrule
+D & \texttt{RIF1}, 4 & $1,2,3$ & $\max k_j$; pair list & $X$ free, $0$ & none\\
+C1 & \texttt{RIF2}, 4 & $1,2,3$ & $0$ & $X$ free, $147640574$ & none\\
+C2 & \texttt{RIF2}, 5 & $1$ & $0$ & $X=0$, $147640574$ & $\omega_2\le48/5$\\
+CORE & \texttt{RIF2}, 5 & $1,\dots,5$ & $1$ & $X$ free, $0$ & $\omega_2\le12/5$; caps A\\
+\textsf{zf} & \texttt{RIF2}, 6 & $1$ & $1$ & $X=0$, $0$ & $\omega_2\le10/3$; caps B\\
+\textsf{omA} & \texttt{RIF2}, 5 & $1$ & $3$; $1,2,3$ & $X=0$, $0$ & $\omega_2\le10$; caps A\\
+\textsf{omB} & \texttt{RIF2}, 5 & $1$ & $5$; $1,2,5$ & $X=0$, $0$ & $\omega_2\le13$; caps A\\
+$s_a$ & \texttt{RIF2}, 5 & $1$ & $6a-6$; $a,\dots,6a-6$ & $X=0$, $0$ & $\omega_2\le12/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Caps A: $(q_3,q_4,q_5)\le(28,\frac{15}2,\frac{80}{11})$. Caps B: $(q_3,q_4,q_5,q_6)\le(39,28,\frac{15}2,\frac{80}{11})$. The D certificate for $(0,0,0)$ of the ``2nd tree'' row has no pair list ($K=0$). The list of rounds for $s_a$, \textsf{omA}, \textsf{omB} is not in the stream; the checkers of \S\ref{sec:N5} take it from the name of the statement.
+
+CORE, \textsf{zf}, \textsf{omA}, \textsf{omB} and $s_a$ are split into slabs: the header of a slab stream has the slab as its range of $\omega_2$, and all other root data as in the table, whose bound on $\omega_2$ is the upper end of the union of the slabs. That the slabs are contiguous is checked from the verifier outputs, not by the checkers. For \textsf{omA} and \textsf{omB} the checkers only require each slab to lie below $39$, and the tiling script requires coverage up to $12/5$ resp.\ $13$, which is what \S\ref{sec:N5} uses; the slabs of \textsf{omA} in fact reach $10$, as the manifest records.
+
+\begin{thebibliography}{99}
+\bibitem{BS} J.~Barajas, O.~Serra, \emph{The lonely runner with seven runners}, Electron. J. Combin. \textbf{15} (2008), R48.
+\bibitem{BHK} T.~Bohman, R.~Holzman, D.~Kleitman, \emph{Six lonely runners}, Electron. J. Combin. \textbf{8} (2001), no.~2, R3.
+\bibitem{Chen} Y.~G.~Chen, \emph{On a conjecture in Diophantine approximations. II}, J. Number Theory \textbf{37} (1991), 181--198; \emph{III}, J. Number Theory \textbf{39} (1991), 91--103; \emph{IV}, J. Number Theory \textbf{43} (1993), 186--197. (For part I see the references of \cite{Rif}.)
+\bibitem{GK} V.~Giri, N.~Kravitz, \emph{The structure of Lonely Runner spectra}, arXiv:2304.01462.
+\bibitem{HChen} H.~Chen, \emph{A gap in \S6.6 of ``The lonely runner with seven runners'' (Barajas--Serra 2008) and a formally verified repair}, 2026, doi:10.5281/zenodo.22852990.
+\bibitem{Mar} L.~Marshall, \emph{ai-math-results}, directory \texttt{results/lonely-runner-tight-6-7}, \url{https://github.com/LeeMarshall1113/ai-math-results}, consulted 8 December 2026.
+\bibitem{MSS} R.~D.~Malikiosis, F.~Santos, M.~Schymura, \emph{Linearly-exponential checking is enough for the lonely runner conjecture and some of its variants}, arXiv:2411.06903.
+\bibitem{PS} G.~Perarnau, O.~Serra, \emph{The Lonely Runner Conjecture turns 60}, arXiv:2409.20160.
+\bibitem{Rif} L.~Rifford, \emph{On the time for a runner to get lonely}, arXiv:2111.13688v2.
+\bibitem{Ros} M.~Rosenfeld, \emph{The lonely runner conjecture holds for eight runners}, arXiv:2509.14111.
+\bibitem{Six} V.~Bonfioli, Lean sources \emph{lonely-runner-near-tight-lean}, v1.0.0, 2026, doi:10.5281/zenodo.24531012.
+\bibitem{Tao} T.~Tao, \emph{Some remarks on the lonely runner conjecture}, Contrib. Discrete Math. \textbf{13} (2018), no.~2, 1--31.
+\bibitem{YGKB} H.~Yi, K.~Gill, R.~Kim, B.~Bu, \emph{Barely lonely runners: four to seven speeds and short odd relations}, arXiv:2610.40694v3.
+\end{thebibliography}
+
+\end{document}

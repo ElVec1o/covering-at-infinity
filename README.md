@@ -1,0 +1,138 @@
+# Covering at infinity and bounded lonely times for seven runners
+
+Manuscript, Lean source and certificate programs. Author: Vico Bonfioli (GitHub: ElVec1o).
+Licence: CC-BY-4.0.
+
+## What is claimed, and on what basis
+
+The paper (`paper/paper.pdf`) states precisely what each result rests on (its dependency table). In short:
+
+- Covering at infinity from one dimension down (Theorem C and its corollary): proved in Lean 4 (`lean/`).
+- Covering at infinity for d = 5 in one round, and N_5 = 2: computer-assisted (the lower bound N_5 >= 2 is Rifford's).
+- The finiteness criterion for N_d: written proof.
+- N_6 finite: conditional on a classification of the tight sets of seven speeds, announced in unrefereed work and
+  not verified here.
+
+**AI disclosure.** An AI system (Claude, Anthropic) produced the proofs, programs and computations; the questions
+and research directions came from the author. Only Theorem C and its corollary are checked by the Lean kernel.
+The other written proofs have not been read by an independent human referee, and no human review of the verifier
+source code has been made.
+
+## Layout
+
+| path | content |
+|---|---|
+| `paper/` | manuscript, TeX and PDF |
+| `lean/` | `CoveringAtInfinity.lean` and a Lake project (Lean v4.30.0, Mathlib `c5ea00351c28e24afc9f0f84379aa41082b1188f`) |
+| `code/gen/` | certificate generators (C) |
+| `code/check/` | certificate checkers (Rust and C) |
+| `code/tools/` | `witness.c` (the point showing N_5 >= 2), `constants.py` (small exact checks of constants quoted in the paper, including the two finite checks), `mut.c` (byte patcher for the controls) |
+| `scripts/` | build, regeneration, tiling checks, damaged-input controls |
+| `data/core/`, `data/n5/` | slab manifests, slab lists, checker logs of the original runs |
+| `data/d_c/expected.tsv` | leaf counts and stream hashes of D, C1, C2 |
+| `data/certs/` | one stored stream, the second D[0,0,0] tree (gzip, 1.6 MB; 14 MB unpacked) |
+
+`SHA256SUMS` lists every file; check with `shasum -a 256 -c SHA256SUMS`.
+
+## Requirements
+
+A C compiler, `rustc`, `bash`, `shasum`, `awk`, `gzip`. The original and the reproduction runs used Apple clang
+21.0.0 and rustc 1.96.0 on macOS (arm64). The checkers use only integer arithmetic. The generators search with
+floating point: on another compiler or architecture they may emit a different, equally checkable tree. In that case
+the scripts report `FAIL-HASH` or `FAIL-MANIFEST`; look at the checker exit codes (`v1=0 v2=0`) to see whether the
+certificate itself was accepted. This has not been tried on any other platform.
+
+Large streams are piped from the generator into both checkers and `shasum`; they are never stored. Memory use of a
+run is small (under 800 MB). The run scripts do not impose a memory limit; wrap them in one if you want it.
+
+## Reproduction
+
+    scripts/build.sh                   # everything into bin/
+    scripts/tilecheck_core.sh          # shipped CORE logs tile [S, ceil(12S/5)], S = 7*2^30
+    scripts/tilecheck_n5.sh            # shipped logs of s2..s6, omA, omB, zf tile the required ranges
+    scripts/tilecheck_core_mustfail.sh # damaged copies of the logs must be refused
+    scripts/tilecheck_n5_mustfail.sh
+    bin/witness                        # the point behind N_5 >= 2
+    python3 -I code/tools/constants.py # exact rational checks (Python 3, seconds)
+    scripts/run_d_c.sh                 # D (six lists), stored D tree, C1, C2 (run_d.sh: D only)
+    scripts/run_n5.sh                  # all 87 slabs (or name some: run_n5.sh s2_00 zf_00)
+    scripts/run_core.sh                # all 28 CORE slabs (or name some: run_core.sh 27)
+
+Every run script ends with `RUN PASS` or `RUN FAIL`. PASS means: generator and both checkers exit 0, the two
+checkers report equal counts, and counts and stream SHA-256 equal the recorded ones.
+
+Regenerated logs go to `out/`. To run the tiling checks on them after a full run:
+
+    scripts/tilecheck_core.sh out/core/slab_logs
+    scripts/tilecheck_n5.sh out/n5/slab_logs out/n5/manifest.tsv
+
+The second argument of `tilecheck_core.sh` stays at the shipped manifest: the CORE check also requires each
+regenerated range and count to equal it.
+
+Delete `out/` before repeating a full run, so that the manifests there are not appended twice.
+
+### Expected size and time
+
+| step | stream size | time |
+|---|---|---|
+| `run_d_c.sh` | about 1.9 GB piped | about 11 minutes |
+| `run_n5.sh` (all) | about 47 GB piped | about 16 core-hours; the slowest slab (`zf_39`) about 2 hours |
+| `run_core.sh` (all) | about 60 GB piped | about 5 hours wall time |
+
+Measured in a reproduction run on a clean copy (Apple silicon, 10 cores, 24 GB; one certificate at a time; all
+hashes matched):
+
+| certificate | stream | seconds |
+|---|---|---|
+| D, six lists | 13 to 460 MB each | 1 to 32 each |
+| C1 / C2 | 77 / 337 MB | 28 / 534 |
+| N_5 slabs `s2_00`, `s3_00`, `omA_00`, `omB_00`, `omB_05` | up to 12 MB | 4 or less each |
+| N_5 slabs `zf_00` / `s6_03` | 137 / 242 MB | 30 / 241 |
+| CORE slab 27 | 504 MB | about 245 |
+
+Peak memory sampled by the watchdog over that run: 89 MB.
+
+Expected hashes: `data/d_c/expected.tsv`; column 13 of `data/n5/manifest.tsv`; the `sha256=` field of
+`data/core/manifest_J1K1.tsv`. The two manifests themselves have the SHA-256 values printed in the paper:
+
+    c96e1f5e89b86fb6a4b37606674c455dcf9a63899cd1af08149419d1bb28de1c  data/core/manifest_J1K1.tsv
+    0bcbf5451a86b38aace176780cc21ca1fe28087f596d63b6b7ecf3fbe59e5ea6  data/n5/manifest.tsv
+
+The source hashes printed in the paper are those of the files in `code/check/`.
+
+### Controls (damaged inputs)
+
+    scripts/controls_d.sh      # patched D streams: each must print REJECT
+    scripts/controls_n5.sh     # only the first, valid, case may be accepted
+    scripts/controls_c.sh      # expected verdict printed above each case
+    scripts/controls_core.sh   # expected verdict printed above each case
+
+These scripts print verdicts to be read; they do not return a single pass/fail code. Some random byte corruptions
+fall in slack or unread bytes and are accepted. A damaged input that still describes a true statement can also be
+accepted.
+
+### Lean
+
+    cd lean
+    lake exe cache get      # fetches prebuilt Mathlib
+    lake build CoveringAtInfinity
+
+Build only this target. Expected output includes, for each of `theoremC`, `coveringAtInfinity_of_riffordN`,
+`coveringAtInfinity_compact`, `riffordN_one`, `coveringAtInfinity_two`:
+
+    depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Peak memory observed for compiling the file against prebuilt Mathlib: about 5.5 GB, under one minute. The file was
+checked by invoking `lean` directly against an existing Mathlib build; the Lake project files here have not been
+exercised by a fresh `lake` download.
+
+## Notes on the shipped logs and sources
+
+- In the `data/n5/slab_logs/*.v1` and `*.v2` files, the directory part of the echoed command line (`CMD:` /
+  `V2 CMD:`) has been removed. Nothing else in the logs was changed.
+- The CORE logs do not echo their command line; that `v2core` was run with `--root core` rests on the driver, and
+  `scripts/run_core.sh` passes the same options.
+- Source comments are as used and may refer to working-directory names of the development tree.
+- Slabs `zf_00` to `zf_33` were produced by `gen_n5_fast.c`, the others by `gen_n5.c`. Soundness does not depend on
+  the generator.
+- The shipped N_5 `omB` slabs extend to `13S`, which is what the case split needs; `omA` extends further than needed.

@@ -1,0 +1,3 @@
+cert 1 RIF2 n=5 k=1 pl=false mu=0/7516192768 root-ok nodes=282025713 leaves=141012857 cascade=122522065 empties=0 residues=0 maxdepth=50
+VERIFIED-STRUCTURE certs=1 nodes=282025713 leaves=141012857 (cascade 122522065) (by #fast f=0..4: 17965518 116313183 4042666 2691479 11; of which cascade: 0 116313183 4042666 2166205 11) leaf m: [11, 2691479, 4042666, 116313183, 17965518] empties=0 residues=0 maxdepth=50
+ACCEPT: every leaf of every certificate re-checked; trees are complete (no residue)

@@ -1,0 +1,6 @@
+V2 CMD: v2n5 --box zf -
+V2 BOX zf omega_2 12777527705 13215972283
+V2 ROOT cert 1 mode=none X_i=[0,0]/S omega_2=[12777527705,13215972283] omega_3=[7516192768,INF] omega_4=[7516192768,INF] omega_5=[7516192768,INF] omega_6=[7516192768,INF] ratio_3=[7516192768,293131517952] ratio_4=[7516192768,210453397504] ratio_5=[7516192768,56371445760] ratio_6=[7516192768,54663220131]  (units 1/S, S=7516192768)
+V2 cert 1 RIF2 n=6 K=1 J=0x2 E=30 mun=0 flags=2 level=1/7 exactly root omega_2=[12777527705,13215972283]/S nodes=39426509 leaves=19713255 cascade=19594617 empties=0 residues=0 maxdepth=59
+V2 TOTAL certs=1 nodes=39426509 leaves=19713255 cascade=19594617 (by #fast f=0..4: 21350 15424740 3630756 588580 47829; cascade: 0 15424740 3630756 491292 47829) empties=0 residues=0 maxdepth=59
+V2 ACCEPT: every leaf of every certificate re-derived in two arithmetics and accepted; all trees complete

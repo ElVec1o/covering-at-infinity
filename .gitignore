@@ -1,0 +1,10 @@
+bin/
+out/
+lean/.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.toc
+.DS_Store

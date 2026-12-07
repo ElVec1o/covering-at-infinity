@@ -1,0 +1,6 @@
+V2 CMD: v2n5 --box omB -
+V2 BOX omB omega_2 9771050598 10522669875
+V2 ROOT cert 1 mode=none X_i=[0,0]/S omega_2=[9771050598,10522669875] omega_3=[7516192768,INF] omega_4=[7516192768,INF] omega_5=[7516192768,INF] ratio_3=[7516192768,210453397504] ratio_4=[7516192768,56371445760] ratio_5=[7516192768,54663220131]  (units 1/S, S=7516192768)
+V2 cert 1 RIF2 n=5 K=5 J=0x2 E=30 mun=0 flags=2 level=1/7 exactly root omega_2=[9771050598,10522669875]/S nodes=58983 leaves=29492 cascade=20899 empties=0 residues=0 maxdepth=32
+V2 TOTAL certs=1 nodes=58983 leaves=29492 cascade=20899 (by #fast f=0..4: 8357 19036 465 1634 0; cascade: 0 19036 465 1398 0) empties=0 residues=0 maxdepth=32
+V2 ACCEPT: every leaf of every certificate re-derived in two arithmetics and accepted; all trees complete

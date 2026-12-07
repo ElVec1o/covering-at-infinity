@@ -1,0 +1,32 @@
++ core/tilecheck.sh
+slabs read=28 tiling=EXACT [S,ceil(12S/5)] from verifier logs: nodes=2856699226 leaves=1428349627 cascade=1306870048 maxdepth=51
+TILECHECK PASS (28 slabs)
+rc=0
++ core/tilecheck_mustfail.sh
+### intact copy (expect rc=0): rc=0
+    slabs read=28 tiling=EXACT [S,ceil(12S/5)] from verifier logs: nodes=2856699226 leaves=1428349627 cascade=1306870048 maxdepth=51
+    TILECHECK PASS (28 slabs)
+### slab 13 logs removed (expect rc=1): rc=1
+    FAIL: manifest slab 13 has no verifier log
+    FAIL: gap/overlap before slab 14 (starts 12777527700, previous end 12401718062)
+    slabs read=27 tiling=INCOMPLETE from verifier logs: nodes=2801420683 leaves=1400710355 cascade=1279625946 maxdepth=51
+    TILECHECK FAIL
+### slab 13 removed from logs AND manifest (expect rc=1): rc=1
+    FAIL: gap/overlap before slab 14 (starts 12777527700, previous end 12401718062)
+    slabs read=27 tiling=INCOMPLETE from verifier logs: nodes=2801420683 leaves=1400710355 cascade=1279625946 maxdepth=51
+    TILECHECK FAIL
+### last slab removed from logs and manifest (expect rc=1): rc=1
+    FAIL: coverage ends at 17663052994, need ceil(12S/5)=18038862644
+    slabs read=27 tiling=INCOMPLETE from verifier logs: nodes=2832588513 leaves=1416294270 cascade=1295063263 maxdepth=51
+    TILECHECK FAIL
+### verifier range of slab 13 shifted by 1, manifest unchanged (expect rc=1): rc=1
+    FAIL: slab 13: manifest row (12401718062 12777527700 nodes=55278543 leaves=27639272) differs from verifier log (12401718063 12777527700 55278543 27639272)
+    FAIL: gap/overlap before slab 13 (starts 12401718063, previous end 12401718062)
+    slabs read=28 tiling=INCOMPLETE from verifier logs: nodes=2856699226 leaves=1428349627 cascade=1306870048 maxdepth=51
+    TILECHECK FAIL
+### certs=0 in slab 13 (expect rc=1): rc=1
+    FAIL: slab 13: v2 certs != 1
+    slabs read=28 tiling=EXACT [S,ceil(12S/5)] from verifier logs: nodes=2856699226 leaves=1428349627 cascade=1306870048 maxdepth=51
+    TILECHECK FAIL
+MUSTFAIL SUITE OK
+rc=0

@@ -1,0 +1,3 @@
+V2 cert 1 RIF2 n=5 K=1 J=0x3e E=30 mun=0 flags=0 level=1/7 exactly root omega_2=[10522669872,10898479510]/S nodes=186246001 leaves=93123001 cascade=86016542 empties=0 residues=0 maxdepth=49
+V2 TOTAL certs=1 nodes=186246001 leaves=93123001 cascade=86016542 (by #fast f=0..4: 7011173 82566134 2212774 1332902 18; cascade: 0 82566134 2212774 1237616 18) empties=0 residues=0 maxdepth=49
+V2 ACCEPT: every leaf of every certificate re-derived in two arithmetics and accepted; all trees complete

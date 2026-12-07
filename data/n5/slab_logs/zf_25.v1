@@ -1,0 +1,6 @@
+CMD: verify_n5 --box zf
+BOX zf omega_2 18477307221 18915751799
+ROOT cert 1 X_i=[0,0]/S omega_2=[18477307221,18915751799] omega_3=[7516192768,INF] omega_4=[7516192768,INF] omega_5=[7516192768,INF] omega_6=[7516192768,INF] ratio_3=[7516192768,293131517952] ratio_4=[7516192768,210453397504] ratio_5=[7516192768,56371445760] ratio_6=[7516192768,54663220131]  (units 1/S, S=7516192768; header n=6 K=1 J=0x2 mun=0 flags=2)
+cert 1 RIF2 n=6 k=1 pl=false mu=0/7516192768 root-ok nodes=53827041 leaves=26913521 cascade=26849620 empties=0 residues=0 maxdepth=58
+VERIFIED-STRUCTURE certs=1 nodes=53827041 leaves=26913521 (cascade 26849620) (by #fast f=0..4: 9995 21671901 4607011 577506 47034; of which cascade: 0 21671901 4607011 523600 47034) leaf m: [74, 47034, 577506, 4607011, 21671901, 9995] empties=0 residues=0 maxdepth=58
+ACCEPT: every leaf of every certificate re-checked; trees are complete (no residue)

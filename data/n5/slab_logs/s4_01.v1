@@ -1,0 +1,6 @@
+CMD: verify_n5 --box s4
+BOX s4 omega_2 9019431321 11274289152
+ROOT cert 1 X_i=[0,0]/S omega_2=[9019431321,11274289152] omega_3=[7516192768,INF] omega_4=[7516192768,INF] omega_5=[7516192768,INF] ratio_3=[7516192768,INF] ratio_4=[7516192768,INF] ratio_5=[7516192768,INF]  (units 1/S, S=7516192768; header n=5 K=18 J=0x2 mun=0 flags=2)
+cert 1 RIF2 n=5 k=18 pl=false mu=0/7516192768 root-ok nodes=1554555 leaves=777278 cascade=770316 empties=0 residues=0 maxdepth=34
+VERIFIED-STRUCTURE certs=1 nodes=1554555 leaves=777278 (cascade 770316) (by #fast f=0..4: 3884 711715 15527 46103 49; of which cascade: 0 711715 15527 43025 49) leaf m: [49, 46103, 15527, 711715, 3884, 0] empties=0 residues=0 maxdepth=34
+ACCEPT: every leaf of every certificate re-checked; trees are complete (no residue)
