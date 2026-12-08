@@ -9,7 +9,7 @@ The paper (`paper/paper.pdf`) states precisely what each result rests on (its de
 
 - Effective covering at infinity from one dimension down (Theorem C: a speed ratio of at least
   ((d+1)(d+2)/2)^d is covered in N_{d-1} rounds): proved in Lean 4 (`lean/`). The method is that of Tao, of
-  Malikiosis-Santos-Schymura and of Allikvere; what is added is control of the round.
+  Malikiosis-Santos-Schymura, of Allikvere and of Yi-Gill-Bu (arXiv 2610.40694); what is added is control of the round.
 - Smaller explicit exceptional sets (sum of ratios at least 2699, 61090, 1587599 for d = 4, 5, 6): written proof;
   d = 5 and 6 also use computer-assisted inputs.
 - N_d >= 2 for 4 <= d <= 12, and one round does not suffice at infinity for d = 7, 9, 12: proved in Lean 4 from
