@@ -148,3 +148,12 @@ Mathlib build in `lean/.lake/packages`; it built both files and reported the axi
 - Slabs `zf_00` to `zf_33` were produced by `gen_n5_fast.c`, the others by `gen_n5.c`. Soundness does not depend on
   the generator.
 - The shipped N_5 `omB` slabs extend to `13S`, which is what the case split needs; `omA` extends further than needed.
+
+## Citation and licence
+
+CC-BY-4.0, author Vico Bonfioli. Any reuse of this repository or of part of it, including the Lean code and
+adaptations or ports of it, requires attribution in the form given in [`NOTICE.md`](NOTICE.md):
+
+> Vico Bonfioli, *Covering at infinity and bounded lonely times for seven runners*, Zenodo, https://doi.org/10.5281/zenodo.24953579. Source: https://github.com/ElVec1o/covering-at-infinity.
+
+Anyone who uses or reproves a result stated here is asked to cite it in the same form.
