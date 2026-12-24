@@ -4,11 +4,11 @@ title: "Covering at infinity and bounded lonely times for seven runners"
 abstract: >-
   Manuscript, Lean 4 proofs of an effective covering-at-infinity theorem and of lower bounds, and the C and Rust programs, manifests and
   verifier logs of the computer-assisted results. The computer-assisted and written results have not been read
-  by an independent human referee; the statement on six speed ratios is conditional on an unverified
-  classification.
+  by an independent human referee; the statement on six speed ratios is conditional on a
+  classification (T7) not verified here (proved in Lean 4 in a later repository (seven-speeds-lean, doi 10.5281/zenodo.25056050)).
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
-version: 1.0.1
+version: 1.0.2

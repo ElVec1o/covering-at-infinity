@@ -17,8 +17,11 @@ The paper (`paper/paper.pdf`) states precisely what each result rests on (its de
 - N_5 = 2, and one round outside an explicit set for d = 5: computer-assisted (N_5 >= 2 is Rifford's).
 - The finiteness criterion for N_d, its explicit bound (assuming N_j <= N for all j < d), and an elementary
   below-critical-level bound: written proofs.
-- N_6 <= 10^87: conditional on a classification of the tight sets of seven speeds, announced in unrefereed work
-  and not verified here.
+- N_6 <= 10^87: conditional on a classification of the tight sets of seven speeds (T7), announced in unrefereed work
+  and not verified in this repository. Update (version 1.0.2): (T7) is proved in Lean 4 in our later repository
+  seven-speeds-lean (doi 10.5281/zenodo.25056050), and N_5 = 2 and N_6 = 2 are Lean-verified in rifford-n5-lean
+  (doi 10.5281/zenodo.25022471) and rifford-n6 (doi 10.5281/zenodo.25103754); none of this is in this repository, and the
+  deduction of the N_6 bound from (T7) is still a written proof.
 
 **AI disclosure.** An AI system (Claude, Anthropic) produced the proofs, programs and computations; the questions
 and research directions came from the author. Only Theorem C, its corollary and the lower-bound statements for

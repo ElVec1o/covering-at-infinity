@@ -29,7 +29,7 @@
 \begin{document}
 
 \begin{abstract}
-We work with Rifford's covering form of the Lonely Runner Conjecture, where $d$ is the number of speed ratios, there are $d+2$ runners, and $N_d$ is the least number of rounds of the slowest moving runner that always suffices. We show: (1) if $N_{d-1}$ is finite, then every $d$-tuple with a ratio at least $\bigl((d+1)(d+2)/2\bigr)^d$ is covered in at most $N_{d-1}$ rounds (formalised in Lean~4), and a successive-minima version gives smaller explicit exceptional sets; the methods are those of Tao, of Malikiosis, Santos and Schymura, of Allikvere and of Yi, Gill, Kim and Bu, and what we add is control of the round in which the lonely time occurs; (2) $N_5=2$ (computer-assisted; the bound $N_5\ge2$ is Rifford's); (3) $N_d\ge2$ for $4\le d\le12$, and one round does not suffice at infinity for $d=7,9,12$ (formalised; the cases $d=4,5$ of the first assertion are Rifford's); (4) given $N_j$ finite for $j<d$, $N_d$ is finite exactly when the conjecture holds in dimension $d$ and every tight tuple satisfies an explicit order condition, and then $N_d$ has an explicit, very large, bound; (5) consequently $N_6\le10^{87}$ \emph{provided} the tight sets of seven speeds are the three known ones, a classification announced in unrefereed work that we have not verified.
+We work with Rifford's covering form of the Lonely Runner Conjecture, where $d$ is the number of speed ratios, there are $d+2$ runners, and $N_d$ is the least number of rounds of the slowest moving runner that always suffices. We show: (1) if $N_{d-1}$ is finite, then every $d$-tuple with a ratio at least $\bigl((d+1)(d+2)/2\bigr)^d$ is covered in at most $N_{d-1}$ rounds (formalised in Lean~4), and a successive-minima version gives smaller explicit exceptional sets; the methods are those of Tao, of Malikiosis, Santos and Schymura, of Allikvere and of Yi, Gill, Kim and Bu, and what we add is control of the round in which the lonely time occurs; (2) $N_5=2$ (computer-assisted here; the bound $N_5\ge2$ is Rifford's; $N_5=2$ is checked in Lean~4 in our later repository \cite{RifN5}); (3) $N_d\ge2$ for $4\le d\le12$, and one round does not suffice at infinity for $d=7,9,12$ (formalised; the cases $d=4,5$ of the first assertion are Rifford's); (4) given $N_j$ finite for $j<d$, $N_d$ is finite exactly when the conjecture holds in dimension $d$ and every tight tuple satisfies an explicit order condition, and then $N_d$ has an explicit, very large, bound; (5) consequently $N_6\le10^{87}$ \emph{provided} the tight sets of seven speeds are the three known ones; this classification, announced in unrefereed work, was not verified in version 1.0.1, and is proved in Lean~4 in our later repository \cite{SevenLean} (see the status of (T7) below).
 \end{abstract}
 
 \maketitle
@@ -56,7 +56,7 @@ P_5=\Bigl\{z\in S^5:\ z_1\le43,\ z_2\le39z_1,\ z_3\le28z_2,\ z_4\le\tfrac{15}{2}
 
 \emph{Does finiteness of $N_{d-1}$ give covering at infinity for $d$?} Yes, in at most $N_{d-1}$ rounds, outside the explicit set $\{\max z_i<((d+1)(d+2)/2)^d\}$ (Theorem~\ref{thm:C}).
 
-\emph{What is then missing for $N_d<\infty$?} Exactly LRC in dimension $d$ and a local condition at the tight tuples (Theorem~\ref{thm:E}), and when these hold there is an explicit bound (Theorem~\ref{thm:Eeff}). For $d=6$ the condition holds at the three known tight tuples, so $N_6<\infty$ if there are no others (Theorem~\ref{thm:N6}, conditional). In the numbering of Perarnau and Serra \cite{PS} (where $n$ counts moving runners), $N_5$ and $N_6$ are the cases $n=6,7$ of their Conjecture~29, attributed to Rifford and reported there as proved for $n\le5$. We are not aware of earlier results on these two cases.
+\emph{What is then missing for $N_d<\infty$?} Exactly LRC in dimension $d$ and a local condition at the tight tuples (Theorem~\ref{thm:E}), and when these hold there is an explicit bound (Theorem~\ref{thm:Eeff}). For $d=6$ the condition holds at the three known tight tuples, so $N_6<\infty$ if there are no others (Theorem~\ref{thm:N6}, conditional on (T7), which is verified in Lean~4 in \cite{SevenLean}; see the status of (T7)). In the numbering of Perarnau and Serra \cite{PS} (where $n$ counts moving runners), $N_5$ and $N_6$ are the cases $n=6,7$ of their Conjecture~29, attributed to Rifford and reported there as proved for $n\le5$. We are not aware of earlier results on these two cases.
 
 In runner language, Theorem~\ref{thm:N5} gives the following.
 \begin{corollary}[computer-assisted]\label{cor:runners}
@@ -408,6 +408,8 @@ At $\theta=1/8$, in each of the three shapes no speed is divisible by $8$, exact
 \subsection*{Status of (T7)}
 (T7) has been announced twice, in unrefereed computer-assisted work. Marshall \cite[Theorem~B2]{Mar} states it in the form: a $7$-tuple of positive integers with $\mathrm{ML}\le1/8$ is a dilate of a permutation of one of the three tuples above; the cited directory describes its content as produced with an AI system and not reviewed by a human referee. Yi, Gill, Kim and Bu \cite{YGKB} state that Supplements A--C of their preprint classify the primitive sets of seven distinct positive integers with $\mathrm{ML}<1/7$ (namely $\{1,\dots,6,7s\}$ and $27$ further sets; Theorem~15.9 there), and Corollary~15.10 there states that a set of seven positive integers with $\mathrm{ML}=1/8$ is a dilate of one of the three sets of (T7). No value below $1/7$ listed in their Theorem~15.9 is smaller than $1/8$, so this is (T7). We have read neither proof, and we have not checked the list of the $27$ sets. We therefore state Theorem~\ref{thm:N6} conditionally.
 
+\begingroup\sloppy\noindent\emph{Update (version 1.0.2).} After version 1.0.1 we proved (T7), in the stronger form for seven positive integers with repetitions allowed, in Lean~4 \cite{SevenLean} (\texttt{theoremA7\_\allowbreak unconditional}, \texttt{theoremA7\_\allowbreak iff\_\allowbreak unconditional}; the three standard axioms only; clean rebuild of all released modules on GitHub Actions, 9 December 2026). The Lean sources are not part of this repository, and nothing else in this paper was changed: the deduction of Theorem~\ref{thm:N6} from (T7) is still a written proof that is not formalised here. The value $N_6=2$ is a separate, later result \cite{RifN6}.\par\endgroup
+
 \begin{example}
 For $z^*=(2,\dots,7)$ one has $A_+(1/8)=\{0\}$ (the speed $1$) and $A_-(1/8)=\{6\}$ (the speed $7$). Take $z=z^*+\eta$ and $u_k=\eta_k/v^*_k$. If $u_6\le 0$, the proof of Theorem~\ref{thm:L}(a) takes $\lambda=\tfrac18/(1+u_6)$, which puts the speed $v_6=7+\eta_6$ at exactly $7/8$; if $u_6>0$ one uses $\theta=7/8$ instead. Every nearby $z$ is thus covered in the first round.
 \end{example}
@@ -503,7 +505,7 @@ Theorem~\ref{thm:N5}, $\le2$ & no & the above; $s_a$, \textsf{omA}, \textsf{omB}
 Theorem~\ref{thm:N5}, $\ge2$ & no & one exact witness & --- & due to Rifford\\
 Theorems~\ref{thm:L}, \ref{thm:E} & only Thm.~\ref{thm:C} & --- & yes & Lemma~\ref{lem:I} (reproved)\\
 Theorem~\ref{thm:Eeff} & no & --- & yes, with Theorems~\ref{thm:M}, \ref{thm:L} & Minkowski\\
-Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & Theorems~\ref{thm:M}, \ref{thm:L}, \ref{thm:E}, \ref{thm:Eeff}, residues & $N_1,\dots,N_4$; Minkowski; \textbf{hypothesis (T7)}, not verified here\\
+Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & Theorems~\ref{thm:M}, \ref{thm:L}, \ref{thm:E}, \ref{thm:Eeff}, residues & $N_1,\dots,N_4$; Minkowski; \textbf{hypothesis (T7)}, not verified here (verified in Lean in \cite{SevenLean})\\
 \bottomrule
 \end{tabular}
 \medskip
@@ -511,7 +513,7 @@ Theorem~\ref{thm:N6} (conditional) & only Thm.~\ref{thm:C} & through $N_5$ & The
 \end{table}
 
 \begin{itemize}
-\item Only Theorem~\ref{thm:C}, Corollary~\ref{cor:C} and Proposition~\ref{prop:dim} are kernel-checked. (The Lean files also reprove the known equality $N_1=1$.) The conclusion on $N_6$ depends on (T7) and on our computations.
+\item Only Theorem~\ref{thm:C}, Corollary~\ref{cor:C} and Proposition~\ref{prop:dim} are kernel-checked. (The Lean files also reprove the known equality $N_1=1$.) The conclusion on $N_6$ depends on (T7) and on our computations; (T7) is proved in Lean in \cite{SevenLean}, outside this repository (version 1.0.2).
 \item The two Lean files were compiled one module at a time against prebuilt Mathlib.
 \item The explicit radii and the bound on $N_6$ are far from optimal. The constants in $P_5$ are what the proofs give.
 \item Theorem~\ref{thm:T} is not a new case of LRC (seven runners is \cite{BS}), and eight runners is also known \cite{Ros}; the new information concerns the time. (Theorem~\ref{thm:N5} does give a proof of the seven-runner case that does not use \cite{BS}.)
@@ -595,6 +597,9 @@ CORE, \textsf{zf}, \textsf{omA}, \textsf{omB} and $s_a$ are split into slabs: th
 \bibitem{Mar} L.~Marshall, \emph{ai-math-results}, directory \texttt{results/lonely-runner-tight-6-7}, \url{https://github.com/LeeMarshall1113/ai-math-results}, consulted 8 December 2026.
 \bibitem{MSS} R.~D.~Malikiosis, F.~Santos, M.~Schymura, \emph{Linearly-exponential checking is enough for the lonely runner conjecture and some of its variants}, arXiv:2411.06903.
 \bibitem{PS} G.~Perarnau, O.~Serra, \emph{The Lonely Runner Conjecture turns 60}, arXiv:2409.20160.
+\bibitem{SevenLean} V.~Bonfioli, \emph{Seven speeds with loneliness at most 1/8: a Lean 4 proof of the classification}, Zenodo, version 1.0.2, doi:10.5281/zenodo.25056050 (concept doi:10.5281/zenodo.24980247), repository \texttt{https://github.com/ElVec1o/seven-speeds-lean}. Not peer reviewed.
+\bibitem{RifN5} V.~Bonfioli, \emph{Lean 4 verification of $N_5=2$ in Rifford's covering problem}, Zenodo, version 1.0.1, doi:10.5281/zenodo.25022471 (concept doi:10.5281/zenodo.25018589), repository \texttt{https://github.com/ElVec1o/rifford-n5-lean}. Not peer reviewed.
+\bibitem{RifN6} V.~Bonfioli, \emph{$N_6=2$ in Rifford's covering problem: fully verified in Lean~4, end to end}, Zenodo, version 1.1.0, doi:10.5281/zenodo.25103754 (concept doi:10.5281/zenodo.25073907), repository \texttt{https://github.com/ElVec1o/rifford-n6}. Not peer reviewed.
 \bibitem{Rif} L.~Rifford, \emph{On the time for a runner to get lonely}, arXiv:2111.13688v2.
 \bibitem{Ros} M.~Rosenfeld, \emph{The lonely runner conjecture holds for eight runners}, arXiv:2509.14111.
 \bibitem{Six} V.~Bonfioli, Lean sources \emph{lonely-runner-near-tight-lean}, v1.0.0, 2026, doi:10.5281/zenodo.24531012.
