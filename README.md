@@ -16,7 +16,10 @@ The paper (`paper/paper.pdf`) states precisely what each result rests on (its de
   explicit points (d = 4, 5 of the first statement are Rifford's).
 - N_5 = 2, and one round outside an explicit set for d = 5: computer-assisted (N_5 >= 2 is Rifford's).
 - The finiteness criterion for N_d, its explicit bound (assuming N_j <= N for all j < d), and an elementary
-  below-critical-level bound: written proofs.
+  below-critical-level bound: written proofs. Added in version 1.0.3: a finiteness criterion of the same form, with a
+  weaker hypothesis (the conjecture for fewer speeds), was stated earlier by A. Henriksson, *Boundary phase orders and a
+  finite test for timely loneliness*, 2 December 2026, doi 10.5281/zenodo.24752118, which versions 1.0.0 to 1.0.2 did not
+  cite; the paper now compares the two (after Theorem 20).
 - N_6 <= 10^87: conditional on a classification of the tight sets of seven speeds (T7), announced in unrefereed work
   and not verified in this repository. Update (version 1.0.2): (T7) is proved in Lean 4 in our later repository
   seven-speeds-lean (doi 10.5281/zenodo.25056050), and N_5 = 2 and N_6 = 2 are Lean-verified in rifford-n5-lean
